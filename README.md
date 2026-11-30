@@ -64,10 +64,14 @@ and what replaced it:
 - **Type.** Barlow Condensed in caps for display, Inter for reading. The
   badge is lettered in a condensed gothic and the headings match it; their
   printed menu sets its section signs the same way.
-- **Layout.** The homepage opens with the thing nobody else has, ninety
-  years on one corner, and tells it in words from the About page. Six
-  photographs are used large and sparingly; nothing on a live page waits on
-  a photograph that has not been taken.
+- **Layout.** Everything on the homepage keeps the page column, and each
+  section has its own shape: the hero is words beside the neon sign, the
+  kitchen is three plates across, the story sits beside the storefront, the
+  nuts are words then a list, the bar is a list then words, and Visit is
+  three columns (find us, reservations, the map). An earlier version ran a
+  full-height photograph off the right edge and then the same heading-left,
+  list-right shape four times, which read as lopsided on a desktop. Nothing
+  on a live page waits on a photograph that has not been taken.
 
 The site is still Cascarelli's: every claim and heading is theirs. What
 changed is the register.
@@ -148,19 +152,28 @@ a styled placeholder naming the shot, so the layout never shifts. If the
 pizza is ever reshot, `node tools/og-card.mjs` re-cuts the link card.
 
 Two photographs of the place came from the owners in November 2026: the
-storefront and the neon sign in the dining room. The neon opens the story on
-the homepage, the storefront sits over the map there and on `/contact`, and
-`/about` leads with both. They arrived at phone resolution; the originals
-would be worth asking for.
+storefront and the neon sign in the dining room. The neon is the homepage
+hero, the storefront stands beside the story there and over the map on
+`/contact`, and `/about` leads with both. They arrived at phone resolution,
+1284px wide. The hero is sized so the neon is never stretched far past
+that, but the originals would be worth asking for.
 
 Still to shoot, in the order they matter: the tap wall, the nuts, the dining
 room with people in it, and the banquet room set for a party. Frankie's Pie, the Flat Iron
 Steak Salad and the Big T Burger would earn a place on the homepage with a
 photo each.
 
-The pizza owns the hero, beside the headline rather than behind it: on a
-phone the text comes first so Call to Order stays above the fold, which is
-the problem True North measured with a photo-above-text hero.
+The neon owns the hero, beside the headline rather than behind it, because
+the sign sits where words would have to go. On a phone it runs above the
+headline. True North measured a problem with photo-above-text heroes
+pushing the call to action off the first screen; here the phone's bottom
+bar carries Call to Order on every screen, and the hero's own button still
+lands on the first screen of a current iPhone. The pizza that had the hero
+is first of the three plates, one scroll down.
+
+The homepage names the first six handles on the wall, read from the same
+Scooplist feed as `/drinks`, with the same fallback to the snapshot in
+`src/data/bar.ts`. That makes `/` revalidate every minute like `/drinks`.
 
 Cascarelli's own photos, from their gallery, Facebook and Instagram
 (`@cascarellisofhomer`), are theirs to license. Yelp and Untappd photos belong

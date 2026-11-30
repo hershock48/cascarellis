@@ -3,25 +3,39 @@ import OpenNow from "@/components/OpenNow";
 import MapCard from "@/components/MapCard";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
+import { barData } from "@/data/liveBar";
 import { site, fullAddress, hoursSummary, mapsUrl, phoneNoWrap } from "@/data/site";
 import { bestSellers, nuts, drinks } from "@/data/menu";
 import { products, shipping, formatUSD, type Product } from "@/data/shop";
 import { chapters } from "@/data/story";
 
 /**
- * One ground, the whole page: ink. The second pass alternated dark, cream,
- * green and tan bands section by section, which is a template's rhythm, and
- * boxed everything into cards with a pill on each. This pass holds one ground
- * and lets the type and a hairline do the sectioning, the way Copper does.
+ * One ground, the whole page: ink. The type and a hairline do the
+ * sectioning, the way Copper does.
  *
- * Age is the asset. A business ninety years on one corner opens with that,
- * not with a cartoon; the drawn pizza, the cheese drip and the ticker are
- * gone. Six photographs exist and they are used large and sparingly: the
- * pizza owns the hero, three plates make one row, and nothing on this page
- * waits on a photograph that has not been taken.
+ * Fourth pass, November 2026, after the owners sent the first photographs
+ * of the place itself. The desktop page had gone lopsided: a hero whose
+ * photograph ran off the right edge at full screen height while its text
+ * sat in the page column, and then the same heading-left, list-right shape
+ * four sections running. Now everything keeps the page column, and each
+ * section has its own shape:
+ *
+ *   hero      words left, the neon right
+ *   kitchen   three plates across
+ *   story     the building left, ninety years right
+ *   nuts      words left, the six of them right
+ *   bar       the handles left, words right
+ *   visit     find us, reservations, the map
+ *
+ * The neon sign leads because it is the best photograph they have and it
+ * says the name. The pizza that used to own the hero is one scroll down,
+ * first of the three plates.
  */
 
 const homeChapters = chapters.filter((c) => c.home);
+
+/** How many handles the homepage names before pointing at the full list. */
+const TAP_PREVIEW = 6;
 
 /** The lowest price a nut ships for, without the cents when there are none. */
 function fromPrice(product: Product) {
@@ -37,37 +51,52 @@ function Rule() {
   return <hr className="border-cream/10" />;
 }
 
-export default function Home() {
+export default async function Home() {
+  /* The same feed /drinks renders from, with the same fallback: if the bar's
+     board cannot be reached this is the snapshot in bar.ts, never a gap. */
+  const { taps } = await barData();
+  const pouring = taps.slice(0, TAP_PREVIEW);
+
   return (
     <div className="bg-ink text-cream">
-      {/* Hero. Text first in the source so Call to Order is above the fold
-          on a phone, with the pizza beneath it. On a wide screen the two sit
-          side by side: the text keeps the page's left margin (the padding
-          below is the same arithmetic as mx-auto max-w-6xl px-8) and the
-          photograph runs full height and bleeds to the right edge. */}
+      {/* Hero. The words come first in the source, so the heading is the
+          first thing a screen reader and a search engine meet. On a phone
+          the neon is lifted above them: it is the name in lights and it
+          costs a quarter of the first screen. From lg up the two sit side
+          by side inside the page column, the photograph as tall as the
+          words beside it and no taller. */}
       <section className="grain grain-dark relative isolate overflow-hidden">
-        <div className="relative grid gap-10 px-5 pb-12 pt-12 sm:px-8 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-2 lg:items-stretch lg:gap-0 lg:p-0">
-          <div className="hero-in flex flex-col justify-center lg:py-20 lg:pr-16 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]">
+        <div className="relative mx-auto grid max-w-6xl gap-7 px-5 pb-12 pt-5 sm:px-8 sm:pt-10 lg:grid-cols-[1fr_1.1fr] lg:items-stretch lg:gap-12 lg:py-16">
+          <div className="hero-in flex flex-col justify-center">
             <Eyebrow>Homer, Michigan &middot; Since {site.established}</Eyebrow>
-            <h1 className="mt-5 max-w-xl font-display text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[0.95] text-cream">
-              A one-of-a-kind pizza restaurant
+            {/* Non-breaking hyphens: the line used to split at "one-of-a-".
+                The sizes are set so the phrase fits its column whole, from a
+                320px phone to the two-column layout. */}
+            <h1 className="mt-5 text-balance font-display text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] text-cream lg:text-[clamp(2.75rem,5vw,4.1rem)]">
+              A one&#8209;of&#8209;a&#8209;kind pizza restaurant
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/75">
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/75 sm:mt-6">
               Homemade pizzas, sandwiches, burgers, soups and salads, made with
               fresh, locally sourced ingredients. Twenty taps, all of them Michigan
               but the PBR. And the world famous specialty nuts, roasted here
               since the 1960s.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href={site.phoneHref} className="btn-primary">
+            {/* From sm up the buttons keep their words on one line and wrap
+                as whole buttons if the column is ever too narrow for both. */}
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+              <a href={site.phoneHref} className="btn-primary sm:whitespace-nowrap">
                 Call to Order {phoneNoWrap}
               </a>
-              <Link href="/menu" className="btn-outline">
+              <Link href="/menu" className="btn-outline sm:whitespace-nowrap">
                 See the Menu
               </Link>
             </div>
+            {/* Open or closed is in the strip above the header from md up,
+                so it is said here only where that strip is not shown. */}
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cream/60">
-              <OpenNow tone="light" />
+              <span className="md:hidden">
+                <OpenNow tone="light" />
+              </span>
               <span>
                 <span className="font-semibold text-cream">{site.reviews.rating}</span> stars across{" "}
                 {site.reviews.count} reviews
@@ -75,18 +104,26 @@ export default function Home() {
             </div>
           </div>
 
-          <Photo
-            name="pizza"
-            ratio="tall"
-            priority
-            sizes="(min-width: 1024px) 40rem, 100vw"
-            className="lg:aspect-auto lg:h-full lg:min-h-[36rem] lg:rounded-none"
-          />
+          {/* The photograph ends on a stainless cooler under the sign. The
+              shade over its lower third lets that fall back into the page's
+              own dark and leaves the eye on the neon. */}
+          <div className="relative order-first lg:order-none">
+            <Photo
+              name="neonSign"
+              ratio="wide"
+              priority
+              sizes="(min-width: 1024px) 35rem, 100vw"
+              className="lg:aspect-auto lg:h-full lg:min-h-[30rem]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 rounded-b-sm bg-gradient-to-t from-ink via-ink/55 to-transparent"
+            />
+          </div>
         </div>
       </section>
 
-      {/* The three facts, in one hairline row. The third was the live
-          piano until the owners retired it from the site. */}
+      {/* The three facts, in one hairline row. */}
       <section className="border-y border-cream/10">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-6 text-[0.95rem] sm:px-8 md:grid-cols-3">
           <div>
@@ -118,10 +155,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The kitchen: three plates, no cards. Second on the page, ahead of
-          the history: someone who opens a restaurant's site is deciding
-          what to eat, and on a phone the four chapters of the story were
-          two full screens to scroll past before the first plate. */}
+      {/* The kitchen: three plates, no cards, ahead of the history. Someone
+          who opens a restaurant's site is deciding what to eat. The frames
+          are square now; at four by three they were a strip on a wide
+          screen. */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -140,7 +177,12 @@ export default function Home() {
           {bestSellers.map((item, i) => (
             <Reveal as="li" key={item.name} delay={i * 90}>
               {item.photo && (
-                <Photo name={item.photo} ratio="feature" sizes="(min-width: 768px) 33vw, 100vw" />
+                <Photo
+                  name={item.photo}
+                  ratio="feature"
+                  sizes="(min-width: 1152px) 22rem, (min-width: 768px) 33vw, 100vw"
+                  className="md:aspect-square"
+                />
               )}
               <h3 className="mt-5 font-display text-2xl font-semibold leading-tight">{item.name}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-cream/65">{item.description}</p>
@@ -149,39 +191,35 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* The story. It opens on the neon in the dining room, with a
-          portrait from the family on the wall beside it; the badge that
-          used to sit here as a seal is already in the header and footer. */}
+      {/* The story, beside the building it happened in. The storefront runs
+          as tall as the words next to it, which is close to its whole frame. */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <Reveal>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
+          <Reveal className="lg:h-full">
             <Photo
-              name="neonSign"
-              ratio="wide"
-              sizes="(min-width: 1024px) 34rem, 100vw"
-              className="mb-9"
+              name="storefront"
+              ratio="tall"
+              sizes="(min-width: 1024px) 30rem, 100vw"
+              className="lg:aspect-auto lg:h-full lg:min-h-[34rem]"
             />
+          </Reveal>
+
+          <Reveal delay={120}>
             <Eyebrow>Since 1935</Eyebrow>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
               Ninety years on the corner of Main
             </h2>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/75">
+            <p className="mt-6 text-lg leading-relaxed text-cream/75">
               Four generations of the Cascarelli family have run this room.
               Frank came to Homer in 1935, Bob put pizza on the menu in 1965,
               and Ryan has looked after the place since 1994. People drive in
               from across Michigan and northern Indiana, and they have for a
               long time.
             </p>
-            <Link href="/about" className="btn-outline mt-8">
-              Our story
-            </Link>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <ol className="divide-y divide-cream/10 border-y border-cream/10">
+            <ol className="mt-8 divide-y divide-cream/10 border-y border-cream/10">
               {homeChapters.map((c) => (
-                <li key={c.year} className="grid gap-2 py-6 sm:grid-cols-[6rem_1fr] sm:gap-8">
+                <li key={c.year} className="grid gap-1.5 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-6">
                   <span className="font-display text-2xl font-semibold text-gold">{c.year}</span>
                   <div>
                     <h3 className="font-display text-xl font-semibold">{c.title}</h3>
@@ -190,6 +228,9 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <Link href="/about" className="btn-outline mt-8">
+              Our story
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -232,42 +273,115 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The bar, in words. The live list is one tap away. */}
+      {/* The bar. It was a column of words with half the screen empty beside
+          it; now the first handles on the wall are named, from the same
+          board the drinks page reads. Mirrored against the nuts above it,
+          list on the left, so the two do not read as one section twice. On
+          a phone the words still come first. */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
-        <Reveal className="mt-10 max-w-3xl">
-          <Eyebrow>At the bar</Eyebrow>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
-            {drinks.drafts.heading}
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-cream/75">{drinks.drafts.blurb}</p>
-          <p className="mt-4 font-semibold text-gold">{drinks.toGo}</p>
-          <Link href="/drinks" className="btn-outline mt-8">
-            On tap right now
-            <span aria-hidden>&rarr;</span>
-          </Link>
-        </Reveal>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <Reveal>
+            <Eyebrow>At the bar</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
+              {drinks.drafts.heading}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-cream/75">{drinks.drafts.blurb}</p>
+            <p className="mt-4 font-semibold text-gold">{drinks.toGo}</p>
+            <Link href="/drinks" className="btn-outline mt-8">
+              On tap right now
+              <span aria-hidden>&rarr;</span>
+            </Link>
+          </Reveal>
+          <Reveal delay={120} className="lg:order-first">
+            <ul className="divide-y divide-cream/10 border-y border-cream/10">
+              {pouring.map((t) => (
+                <li key={t.name} className="flex items-baseline justify-between gap-6 py-4">
+                  <span>
+                    <span className="block font-display text-xl font-semibold">{t.name}</span>
+                    <span className="mt-0.5 block text-sm text-cream/60">{t.brewery}</span>
+                  </span>
+                  {t.abv && <span className="shrink-0 text-sm text-cream/60">{t.abv}</span>}
+                </li>
+              ))}
+            </ul>
+            {taps.length > pouring.length && (
+              <p className="mt-4 text-sm text-cream/60">
+                And {taps.length - pouring.length} more handles.{" "}
+                <Link href="/drinks#taps" className="tap font-semibold text-gold hover:underline">
+                  See the whole wall
+                </Link>
+              </p>
+            )}
+          </Reveal>
+        </div>
       </section>
 
-      {/* Reservations. The phone is the whole call to action: the owners
-          want holiday parties and large groups to call, not fill in a form. */}
+      {/* Visit: where, whether a group can book, and the map, in three
+          columns. Reservations was a section of its own with one sentence in
+          it; here it sits beside the hours it depends on, and the phone is
+          still the whole call to action, as the owners asked. */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="mt-10">
+          <Eyebrow>Visit</Eyebrow>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
+            Downtown Homer
+          </h2>
+        </div>
+
+        {/* Three across only from xl: between 1024 and 1280 the map column
+            was narrower than its own two buttons, so there the map takes
+            the full row under the other two. */}
+        <div className="mt-10 grid gap-x-12 gap-y-12 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.25fr]">
+          <dl className="space-y-6">
+            <div>
+              <dt className="eyebrow text-cream/55">Address</dt>
+              <dd className="mt-1.5">
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-display text-2xl font-semibold underline decoration-gold/40 underline-offset-4 hover:text-gold"
+                >
+                  {fullAddress}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow text-cream/55">Phone</dt>
+              <dd className="mt-1.5">
+                <a href={site.phoneHref} className="font-display text-2xl font-semibold hover:text-gold">
+                  {site.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow text-cream/55">Hours</dt>
+              <dd className="mt-2 space-y-1.5">
+                {hoursSummary.map((row) => (
+                  <p key={row.label} className="flex justify-between gap-6 text-[0.95rem]">
+                    <span className="text-cream/60">{row.label}</span>
+                    <span className="font-semibold">{row.value}</span>
+                  </p>
+                ))}
+                <div className="pt-3">
+                  <OpenNow tone="light" />
+                </div>
+              </dd>
+            </div>
+          </dl>
+
           <Reveal>
-            <Eyebrow>
+            <p className="eyebrow text-cream/55">
               Groups of {site.reservations.min} to {site.reservations.max}
-            </Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
-              Reservations
-            </h2>
-          </Reveal>
-          <Reveal delay={110}>
-            <p className="max-w-xl text-lg leading-relaxed text-cream/75">
+            </p>
+            <h3 className="mt-1.5 font-display text-2xl font-semibold">Reservations</h3>
+            <p className="mt-3 text-[1.02rem] leading-relaxed text-cream/75">
               Booking a holiday party or bringing a large group? The banquet
               room and the patio are yours for the asking. Call here.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3">
               <a href={site.phoneHref} className="btn-primary">
                 Call {phoneNoWrap}
               </a>
@@ -276,72 +390,8 @@ export default function Home() {
               </Link>
             </div>
           </Reveal>
-        </div>
-      </section>
 
-      {/* Visit. */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
-        <Rule />
-        <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <Eyebrow>Visit</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
-              Downtown Homer
-            </h2>
-
-            <dl className="mt-9 space-y-6">
-              <div>
-                <dt className="eyebrow text-cream/55">Address</dt>
-                <dd className="mt-1.5">
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-display text-2xl font-semibold underline decoration-gold/40 underline-offset-4 hover:text-gold"
-                  >
-                    {fullAddress}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="eyebrow text-cream/55">Phone</dt>
-                <dd className="mt-1.5">
-                  <a href={site.phoneHref} className="font-display text-2xl font-semibold hover:text-gold">
-                    {site.phone}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="eyebrow text-cream/55">Hours</dt>
-                <dd className="mt-2 space-y-1.5">
-                  {hoursSummary.map((row) => (
-                    <p key={row.label} className="flex justify-between gap-6 text-[0.95rem] sm:max-w-sm">
-                      <span className="text-cream/60">{row.label}</span>
-                      <span className="font-semibold">{row.value}</span>
-                    </p>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-7">
-              <OpenNow tone="light" />
-            </div>
-          </div>
-
-          {/* What to look for, then how to get there: the awning that
-              says Cascarelli's of Homer, over the map. */}
-          <div className="grid content-start gap-4">
-            <Reveal>
-              <Photo
-                name="storefront"
-                ratio="wide"
-                position="50% 55%"
-                sizes="(min-width: 1024px) 34rem, 100vw"
-              />
-            </Reveal>
-            <MapCard className="min-h-[18rem]" />
-          </div>
+          <MapCard className="md:col-span-2 xl:col-span-1" />
         </div>
       </section>
     </div>
