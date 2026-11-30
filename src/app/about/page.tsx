@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { chapters } from "@/data/story";
 
@@ -24,6 +25,21 @@ export default function AboutPage() {
 
       <section className="bg-ink text-cream">
         <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+        {/* The building and the room, before the ninety years in them.
+            From sm up the storefront's tall frame sets the row height and
+            the neon fills the wider cell beside it. */}
+        <Reveal className="mb-14 sm:mb-20">
+          <div className="grid gap-4 sm:grid-cols-[2fr_3fr]">
+            <Photo name="storefront" ratio="tall" sizes="(min-width: 640px) 26rem, 100vw" />
+            <Photo
+              name="neonSign"
+              ratio="wide"
+              sizes="(min-width: 640px) 38rem, 100vw"
+              className="sm:aspect-auto sm:h-full"
+            />
+          </div>
+        </Reveal>
+
         <ol className="relative space-y-12 border-l border-cream/15 pl-8 sm:pl-12">
           {/* Each chapter rises as the reader reaches it; scroll spacing does
               the desynchronising, so no per-item delay. */}

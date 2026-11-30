@@ -71,6 +71,30 @@ export const photos = {
     brief: "The burger and fries, three quarter angle",
     position: "50% 84%",
   } satisfies Photo,
+
+  /* ── The place ─────────────────────────────────────────────────────────
+     Supplied by the owners, November 2026. The first photographs on the
+     site that are not of a plate. The storefront is a tall frame and runs
+     at two crops: whole, where a column has the height for it, and cut to
+     the awning (pass position="50% 55%") where it sits in a wide slot. The
+     neon shot arrived with a white band across the top, trimmed on the way
+     in. Both came through a phone at 1284px wide; if the photographer's
+     originals turn up, re-run them through tools/ingest-photo.mjs under
+     the same slugs. */
+
+  storefront: {
+    src: "/photos/storefront.jpg",
+    alt: "The front of Cascarelli's on Main Street: a red brick building with a black awning lettered Cascarelli's of Homer, since 1935",
+    brief: "The front of the building from the sidewalk, awning and door in frame",
+    position: "50% 65%",
+  } satisfies Photo,
+
+  neonSign: {
+    src: "/photos/neon-sign.jpg",
+    alt: "The Cascarelli's Pizza neon sign glowing on the dining room wall, beside a framed portrait and stained glass lamps",
+    brief: "The neon sign in the dining room, lit",
+    position: "42% 50%",
+  } satisfies Photo,
 } as const;
 
 export type PhotoKey = keyof typeof photos;

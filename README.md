@@ -147,8 +147,14 @@ the storefront in the top half and the food in the bottom. Empty slots render
 a styled placeholder naming the shot, so the layout never shifts. If the
 pizza is ever reshot, `node tools/og-card.mjs` re-cuts the link card.
 
-Still to shoot, in the order they matter: the dining room, the tap wall, the
-nuts, and the banquet room set for a party. Frankie's Pie, the Flat Iron
+Two photographs of the place came from the owners in November 2026: the
+storefront and the neon sign in the dining room. The neon opens the story on
+the homepage, the storefront sits over the map there and on `/contact`, and
+`/about` leads with both. They arrived at phone resolution; the originals
+would be worth asking for.
+
+Still to shoot, in the order they matter: the tap wall, the nuts, the dining
+room with people in it, and the banquet room set for a party. Frankie's Pie, the Flat Iron
 Steak Salad and the Big T Burger would earn a place on the homepage with a
 photo each.
 
@@ -172,7 +178,7 @@ to the customers who took them.
    Protein price line reads `10" 2.00` without its dash.
 2. **Shipped nut prices.** The shop charges the menu's counter prices for the
    half pound and the pound. Confirm that a shipped pound costs the same.
-3. **Photos** of the room, the taps, the nuts and the banquet room.
+3. **Photos** of the taps, the nuts and the banquet room.
 4. **Tax.** Stripe Tax is off until their accountant says which nuts are
    taxable in Michigan. The drawer says tax is calculated at checkout; today
    nothing is.

@@ -25,6 +25,7 @@ export default function Photo({
   priority = false,
   className = "",
   tone = "light",
+  position,
 }: {
   name: PhotoKey;
   ratio?: Ratio;
@@ -32,6 +33,9 @@ export default function Photo({
   priority?: boolean;
   className?: string;
   tone?: "light" | "dark";
+  /** CSS object-position for this use, over the photo's own. For a frame
+      that runs at more than one shape: the storefront whole, or its awning. */
+  position?: string;
 }) {
   // Widened on purpose: the `as const` table makes each slot its own literal
   // type, and `position` is optional, so the union would refuse the read.
@@ -48,7 +52,11 @@ export default function Photo({
           sizes={sizes}
           priority={priority}
           className="object-cover"
-          style={photo.position ? { objectPosition: photo.position } : undefined}
+          style={
+            (position ?? photo.position)
+              ? { objectPosition: position ?? photo.position }
+              : undefined
+          }
         />
       </div>
     );

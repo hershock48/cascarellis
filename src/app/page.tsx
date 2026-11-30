@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import OpenNow from "@/components/OpenNow";
 import MapCard from "@/components/MapCard";
@@ -150,18 +149,18 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* The story. The badge is a seal here, not a hero. */}
+      {/* The story. It opens on the neon in the dining room, with a
+          portrait from the family on the wall beside it; the badge that
+          used to sit here as a seal is already in the header and footer. */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <Reveal>
-            <Image
-              src="/brand/badge-cream.png"
-              alt={`${site.name} badge: Homer, Michigan, since 1935`}
-              width={720}
-              height={661}
-              sizes="(min-width: 640px) 11rem, 9rem"
-              className="mb-8 h-auto w-36 sm:w-44"
+            <Photo
+              name="neonSign"
+              ratio="wide"
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              className="mb-9"
             />
             <Eyebrow>Since 1935</Eyebrow>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
@@ -330,7 +329,19 @@ export default function Home() {
             </div>
           </div>
 
-          <MapCard className="min-h-[24rem] lg:min-h-[28rem]" />
+          {/* What to look for, then how to get there: the awning that
+              says Cascarelli's of Homer, over the map. */}
+          <div className="grid content-start gap-4">
+            <Reveal>
+              <Photo
+                name="storefront"
+                ratio="wide"
+                position="50% 55%"
+                sizes="(min-width: 1024px) 34rem, 100vw"
+              />
+            </Reveal>
+            <MapCard className="min-h-[18rem]" />
+          </div>
         </div>
       </section>
     </div>

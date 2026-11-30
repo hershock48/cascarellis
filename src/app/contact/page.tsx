@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import MapCard from "@/components/MapCard";
 import OpenNow from "@/components/OpenNow";
 import Reveal from "@/components/Reveal";
@@ -113,11 +114,13 @@ export default function ContactPage() {
             </dl>
           </Reveal>
 
-          {/* h-full down the chain: the Reveal div replaced MapCard as the
-              grid child, and without it the card stopped stretching to the
-              row height it had before the motion pass. */}
-          <Reveal className="h-full lg:[transition-delay:150ms]">
-            <MapCard className="h-full min-h-[26rem] lg:min-h-[34rem]" />
+          {/* The whole building, so a first visit knows the door, then the
+              map. The left column is long enough here for the tall frame. */}
+          <Reveal className="lg:[transition-delay:150ms]">
+            <div className="grid gap-4">
+              <Photo name="storefront" ratio="tall" sizes="(min-width: 1024px) 36rem, 100vw" />
+              <MapCard className="min-h-[20rem]" />
+            </div>
           </Reveal>
         </div>
       </section>
