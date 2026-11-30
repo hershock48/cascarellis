@@ -197,9 +197,9 @@ to the customers who took them.
    Protein price line reads `10" 2.00` without its dash.
 2. **The family timeline** is in `src/data/story.ts`: Judy (kitchen, to 1994)
    and Erin Cascarelli-Sullivan (joined Bob and Ryan in 1995, co-owns with
-   Ryan). Still open: Judy's start year (the old About page said 1971, Erin
-   said 1975, so the chapter says "1970s"), and whether the fourth generation
-   may be named.
+   Ryan). Settled with Kevin on 30 Nov 2026: Judy's chapter says "1970s"
+   (the old About page said 1971, the family says 1975), and the fourth
+   generation is not named on the site because the family did not ask for it.
 3. **Photos** of the taps, the nuts and the banquet room.
 
 ## Online ordering for the nuts
