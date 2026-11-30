@@ -30,11 +30,15 @@ export default function AboutPage() {
             the neon fills the wider cell beside it. */}
         <Reveal className="mb-14 sm:mb-20">
           <div className="grid gap-4 sm:grid-cols-[2fr_3fr]">
-            <Photo name="storefront" ratio="tall" sizes="(min-width: 640px) 26rem, 100vw" />
+            <Photo
+              name="storefront"
+              ratio="tall"
+              sizes="(min-width: 1024px) 24rem, (min-width: 640px) 37vw, 100vw"
+            />
             <Photo
               name="neonSign"
               ratio="wide"
-              sizes="(min-width: 640px) 38rem, 100vw"
+              sizes="(min-width: 1024px) 36rem, (min-width: 640px) 56vw, 100vw"
               className="sm:aspect-auto sm:h-full"
             />
           </div>

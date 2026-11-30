@@ -114,7 +114,8 @@ export default function SiteHeader() {
               Cascarelli&rsquo;s
             </span>
             <span className="mt-1 block truncate text-[0.58rem] font-semibold uppercase tracking-[0.26em] text-red">
-              Homer, Michigan &middot; Est. 1935
+              Homer, Michigan
+              <span className="max-[379px]:hidden"> &middot; Est. 1935</span>
             </span>
           </span>
         </Link>
