@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   //
   // Remove BOTH on the day it becomes their site, and not before. It is on the before-launch
   // checklist in the README.
+  // 90 is for the homepage hero only. The neon photograph reached us as a
+  // phone screenshot, already compressed twice, and re-encoding it at the
+  // default 75 on top of that showed. Next 16 serves only listed qualities.
+  images: { qualities: [75, 90] },
   // /events became /reservations in November 2026. The old URL is on their
   // Google profile, in a few Facebook posts and in whatever was shared while
   // the site was being reviewed, so it forwards for good rather than 404s.

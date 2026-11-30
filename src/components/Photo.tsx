@@ -1,13 +1,16 @@
 import Image from "next/image";
 import { photos, type Photo as PhotoEntry, type PhotoKey } from "@/data/photos";
 
-type Ratio = "wide" | "feature" | "square" | "tall";
+type Ratio = "wide" | "feature" | "square" | "tall" | "cinema";
 
 const ratioClass: Record<Ratio, string> = {
   wide: "aspect-[3/2]",
   feature: "aspect-[4/3]",
   square: "aspect-square",
   tall: "aspect-[4/5]",
+  /* Five by three: the neon photograph's own shape, within a third of a
+     percent, so it runs whole with nothing cut off either side. */
+  cinema: "aspect-[5/3]",
 };
 
 /**
@@ -26,6 +29,7 @@ export default function Photo({
   className = "",
   tone = "light",
   position,
+  quality,
 }: {
   name: PhotoKey;
   ratio?: Ratio;
@@ -36,6 +40,9 @@ export default function Photo({
   /** CSS object-position for this use, over the photo's own. For a frame
       that runs at more than one shape: the storefront whole, or its awning. */
   position?: string;
+  /** Re-encode quality, when the default 75 is not enough. Has to be one
+      of the values allowed by images.qualities in next.config.ts. */
+  quality?: number;
 }) {
   // Widened on purpose: the `as const` table makes each slot its own literal
   // type, and `position` is optional, so the union would refuse the read.
@@ -51,6 +58,7 @@ export default function Photo({
           fill
           sizes={sizes}
           priority={priority}
+          quality={quality}
           className="object-cover"
           style={
             (position ?? photo.position)

@@ -63,16 +63,26 @@ export default async function Home() {
           first thing a screen reader and a search engine meet. On a phone
           the neon is lifted above them: it is the name in lights and it
           costs a quarter of the first screen. From lg up the two sit side
-          by side inside the page column, the photograph as tall as the
-          words beside it and no taller. */}
+          by side inside the page column.
+
+          The photograph runs WHOLE, in its own five-by-three shape, and its
+          column is sized so that it is never painted wider than the file
+          has pixels: the file is 1284px across and the column tops out at
+          572 CSS px, which is 1144 on a retina screen. The first version of
+          this hero stretched the frame to the height of the words. That
+          cropped a third off its sides and scaled what was left past the
+          width the browser had been told to fetch for, so every desktop
+          got a small file blown up. It looked exactly as bad as that
+          sounds. If the photographer's original arrives, the column can
+          grow. */}
       <section className="grain grain-dark relative isolate overflow-hidden">
-        <div className="relative mx-auto grid max-w-6xl gap-7 px-5 pb-12 pt-5 sm:px-8 sm:pt-10 lg:grid-cols-[1fr_1.1fr] lg:items-stretch lg:gap-12 lg:py-16">
+        <div className="relative mx-auto grid max-w-6xl gap-7 px-5 pb-12 pt-5 sm:px-8 sm:pt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-10 lg:py-20">
           <div className="hero-in flex flex-col justify-center">
             <Eyebrow>Homer, Michigan &middot; Since {site.established}</Eyebrow>
             {/* Non-breaking hyphens: the line used to split at "one-of-a-".
                 The sizes are set so the phrase fits its column whole, from a
                 320px phone to the two-column layout. */}
-            <h1 className="mt-5 text-balance font-display text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] text-cream lg:text-[clamp(2.75rem,5vw,4.1rem)]">
+            <h1 className="mt-5 text-balance font-display text-[clamp(2.25rem,11vw,4.5rem)] font-semibold leading-[0.95] text-cream lg:text-[clamp(2.75rem,5vw,3.9rem)]">
               A one&#8209;of&#8209;a&#8209;kind pizza restaurant
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/75 sm:mt-6">
@@ -81,9 +91,10 @@ export default async function Home() {
               but the PBR. And the world famous specialty nuts, roasted here
               since the 1960s.
             </p>
-            {/* From sm up the buttons keep their words on one line and wrap
-                as whole buttons if the column is ever too narrow for both. */}
-            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+            {/* From sm up the buttons keep their words on one line. Between
+                lg and xl the words column is narrower than the pair, so
+                there they stack at full width rather than wrap unevenly. */}
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap lg:flex-col xl:flex-row">
               <a href={site.phoneHref} className="btn-primary sm:whitespace-nowrap">
                 Call to Order {phoneNoWrap}
               </a>
@@ -104,22 +115,14 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* The photograph ends on a stainless cooler under the sign. The
-              shade over its lower third lets that fall back into the page's
-              own dark and leaves the eye on the neon. */}
-          <div className="relative order-first lg:order-none">
-            <Photo
-              name="neonSign"
-              ratio="wide"
-              priority
-              sizes="(min-width: 1024px) 35rem, 100vw"
-              className="lg:aspect-auto lg:h-full lg:min-h-[30rem]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 rounded-b-sm bg-gradient-to-t from-ink via-ink/55 to-transparent"
-            />
-          </div>
+          <Photo
+            name="neonSign"
+            ratio="cinema"
+            priority
+            quality={90}
+            sizes="(min-width: 1152px) 572px, (min-width: 1024px) 52vw, 100vw"
+            className="order-first lg:order-none"
+          />
         </div>
       </section>
 

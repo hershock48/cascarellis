@@ -155,8 +155,10 @@ Two photographs of the place came from the owners in November 2026: the
 storefront and the neon sign in the dining room. The neon is the homepage
 hero, the storefront stands beside the story there and over the map on
 `/contact`, and `/about` leads with both. They arrived at phone resolution,
-1284px wide. The hero is sized so the neon is never stretched far past
-that, but the originals would be worth asking for.
+1284px wide. The hero shows the neon whole, in its own shape, in a column
+that tops out at 572px, so it is never painted wider than the file has
+pixels, on a retina screen included. That is why it is not larger. With the
+photographer's original it could be.
 
 Still to shoot, in the order they matter: the tap wall, the nuts, the dining
 room with people in it, and the banquet room set for a party. Frankie's Pie, the Flat Iron
