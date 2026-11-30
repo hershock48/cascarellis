@@ -209,7 +209,7 @@ export default async function Home() {
             <p className="mt-6 text-lg leading-relaxed text-cream/75">
               Four generations of the Cascarelli family have run this room.
               Frank came to Homer in 1935, Bob put pizza on the menu in 1965,
-              and Ryan has looked after the place since 1994. People drive in
+              and today Ryan and Erin own and run it together. People drive in
               from across Michigan and northern Indiana, and they have for a
               long time.
             </p>

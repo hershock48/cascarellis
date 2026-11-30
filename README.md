@@ -195,16 +195,11 @@ to the customers who took them.
    on The Wild Fire is missing a comma, The Honey Pie ends "hot honey
    drizzled", "jalapenos" on the Dill-icious Pig has no tilde, and the
    Protein price line reads `10" 2.00` without its dash.
-2. **The family timeline.** Erin (the owners' daughter and niece, our
-   contact) asked on 30 Nov 2026 for her mother to be on it, "not just Ryan",
-   and her grandmother too. What we were told: her mother has always worked
-   at the restaurant and officially joined Bob and Ryan in 1995, and today
-   she and Ryan own and run it together; her grandmother worked in the
-   kitchen with Bob making pizzas from 1975 to 1994; Erin is the fourth
-   generation and will take over when they retire. Still needed before it
-   goes in `src/data/story.ts`: both women's names, how Erin's mother wants
-   her role described, whether Erin may be named, and whether the grandmother
-   is the Judy of the 1971 chapter (that chapter says 1971, Erin says 1975).
+2. **The family timeline** is in `src/data/story.ts`: Judy (kitchen, to 1994)
+   and Erin Cascarelli-Sullivan (joined Bob and Ryan in 1995, co-owns with
+   Ryan). Still open: Judy's start year (the old About page said 1971, Erin
+   said 1975, so the chapter says "1970s"), and whether the fourth generation
+   may be named.
 3. **Photos** of the taps, the nuts and the banquet room.
 
 ## Online ordering for the nuts

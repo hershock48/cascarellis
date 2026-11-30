@@ -1,7 +1,8 @@
 /**
  * THE STORY, in chapters. From their About page and the Homer Index
  * clippings they reproduce; nothing here is invented. The homepage shows the
- * four turning points; the About page shows all six.
+ * turning points marked `home`; the About page shows every chapter.
+ * The 1970s and 1995 chapters come from the family (Erin, 30 Nov 2026).
  */
 export type Chapter = { year: string; title: string; body: string; home?: boolean };
 
@@ -30,14 +31,20 @@ export const chapters: Chapter[] = [
     home: true,
   },
   {
-    year: "1971",
-    title: "Judy takes the kitchen",
-    body: "Judy Cascarelli starts working in the kitchen and shapes the food side of the business for decades.",
+    year: "1970s",
+    title: "Judy in the kitchen",
+    body: "Judy Cascarelli works the kitchen beside her husband, Bob, making pizzas, and shapes the food side of the business. She stays until 1994.",
   },
   {
     year: "1994",
     title: "Ryan takes over",
     body: "Third generation on the floor. Renovations happen and the place gets modernized, but the room still looks like the room.",
+    home: true,
+  },
+  {
+    year: "1995",
+    title: "Erin joins Bob and Ryan",
+    body: "Erin Cascarelli-Sullivan has always worked at the restaurant, and in 1995 she officially joins her father and her brother. Today she and Ryan own and run Cascarelli's together.",
     home: true,
   },
 ];
