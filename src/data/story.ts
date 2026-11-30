@@ -37,8 +37,8 @@ export const chapters: Chapter[] = [
   },
   {
     year: "1994",
-    title: "Ryan takes over",
-    body: "Third generation on the floor. Renovations happen and the place gets modernized, but the room still looks like the room.",
+    title: "The third generation",
+    body: "Ryan comes onto the floor. Renovations happen and the place gets modernized, but the room still looks like the room.",
     home: true,
   },
   {
