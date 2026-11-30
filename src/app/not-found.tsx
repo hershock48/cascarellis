@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Page Not Found" };
 export default function NotFound() {
   const links = [
     { href: "/menu", label: "See the menu", note: "Pizza, sandwiches, salads" },
-    { href: "/nuts", label: "Order nuts", label2: true, note: "Shipped anywhere in the US" },
+    { href: "/nuts", label: "The nuts", label2: true, note: "Prices, and how to order" },
     { href: "/reservations", label: "Book a party", note: `Groups of ${site.reservations.min} to ${site.reservations.max}` },
     { href: "/contact", label: "Hours and directions", note: site.address.street },
   ];

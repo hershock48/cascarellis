@@ -96,6 +96,9 @@ export const bestSellers: MenuItem[] = [
   },
 ];
 
+/** The sizes the nuts are priced in, in the order their prices are printed. */
+export const NUT_SIZES = ["¼ lb", "½ lb", "1 lb"] as const;
+
 export const menu: MenuSection[] = [
   {
     id: "specialty-pizza",
@@ -759,7 +762,7 @@ export const menu: MenuSection[] = [
     title: "The Nuts",
     blurb:
       "Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years.",
-    note: "¼ lb · ½ lb · 1 lb",
+    note: NUT_SIZES.join(" \u00b7 "),
     items: [
       { name: "Peanuts", price: "$4 · $7 · $9" },
       { name: "Macadamias", price: "$6 · $10 · $20" },
@@ -780,6 +783,34 @@ export const menu: MenuSection[] = [
   },
 ];
 
+/**
+ * The nuts, split for a table. Prices are written once, in the section above,
+ * as "$4 · $7 · $9" in the order of NUT_SIZES; this reads them back
+ * out. A nut with the wrong number of prices fails the build rather than
+ * landing in the wrong column of a price list. Anything not priced by size
+ * (the flight) comes back as an extra, with its own single price.
+ */
+function splitPrices(price: string): string[] {
+  return price.split(/\s*·\s*/).map((p) => p.trim());
+}
+
+const nutSection = menu.find((s) => s.id === "nuts");
+if (!nutSection) throw new Error("menu.ts: the nuts section is missing");
+
+export const nutPrices = {
+  sizes: NUT_SIZES,
+  rows: nutSection.items
+    .filter((i) => i.price && i.price.includes("·"))
+    .map((i) => {
+      const prices = splitPrices(i.price as string);
+      if (prices.length !== NUT_SIZES.length) {
+        throw new Error(`menu.ts: ${i.name} has ${prices.length} prices, expected ${NUT_SIZES.length}`);
+      }
+      return { name: i.name, note: i.note, prices };
+    }),
+  extras: nutSection.items.filter((i) => !i.price || !i.price.includes("·")),
+};
+
 /** Printed at the foot of the menu. */
 export const menuNotes = {
   nuts: "Signifies contains nuts",
@@ -795,7 +826,7 @@ export const menuNotes = {
 export const nuts = {
   heading: "World famous specialty nuts",
   blurb:
-    "Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years. Sold at the counter since the 1960s, and they travel well.",
+    "Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years. Sold at the counter since the 1960s.",
 };
 
 /** The full bar menus live in bar.ts; this is the homepage summary.

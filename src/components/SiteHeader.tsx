@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import OpenNow from "./OpenNow";
-import CartButton from "./CartButton";
 import { site, phoneNoWrap } from "@/data/site";
 
 /** Mirrors the nav on their current site, consolidated where it was redundant. */
@@ -92,7 +91,7 @@ export default function SiteHeader() {
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
         {/* min-w-0 + truncate make the lockup the flexible element: under
-            width pressure (320px with a full cart) the tagline clips with an
+            width pressure (320px) the tagline clips with an
             ellipsis instead of the row overflowing the page. */}
         <Link href="/" className="group flex min-w-0 items-center gap-3 leading-none">
           {/* Their round badge, the one that heads the printed menu, with
@@ -139,7 +138,6 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <CartButton />
           <a
             href={site.phoneHref}
             className="btn-primary btn-sm hidden md:inline-flex"

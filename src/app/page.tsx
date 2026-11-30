@@ -5,8 +5,7 @@ import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { barData } from "@/data/liveBar";
 import { site, fullAddress, hoursSummary, mapsUrl, phoneNoWrap } from "@/data/site";
-import { bestSellers, nuts, drinks } from "@/data/menu";
-import { products, shipping, formatUSD, type Product } from "@/data/shop";
+import { bestSellers, nuts, nutPrices, drinks } from "@/data/menu";
 import { chapters } from "@/data/story";
 
 /**
@@ -36,12 +35,6 @@ const homeChapters = chapters.filter((c) => c.home);
 
 /** How many handles the homepage names before pointing at the full list. */
 const TAP_PREVIEW = 6;
-
-/** The lowest price a nut ships for, without the cents when there are none. */
-function fromPrice(product: Product) {
-  const least = Math.min(...product.variants.map((v) => v.amount));
-  return formatUSD(least).replace(/\.00$/, "");
-}
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="eyebrow text-gold">{children}</p>;
@@ -238,7 +231,9 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* The nuts. Nobody else has these. */}
+      {/* The nuts. Nobody else has these. Priced here from the printed menu
+          and ordered by phone: the owners will not be watching a website or
+          an inbox for orders, so there is no cart (Erin, November 2026). */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -248,25 +243,24 @@ export default async function Home() {
               {nuts.heading}
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/75">{nuts.blurb}</p>
-            <p className="mt-4 font-semibold text-gold">
-              Shipped anywhere in the US. Free over {formatUSD(shipping.freeThreshold)}.
-            </p>
-            <Link href="/nuts#shop" className="btn-primary mt-8">
-              Order nuts online
-            </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={site.phoneHref} className="btn-primary sm:whitespace-nowrap">
+                Call to Order {phoneNoWrap}
+              </a>
+              <Link href="/nuts" className="btn-outline sm:whitespace-nowrap">
+                See the prices
+              </Link>
+            </div>
           </Reveal>
           <Reveal delay={120}>
             <ul className="divide-y divide-cream/10 border-y border-cream/10">
-              {products.map((p) => (
-                <li key={p.id} className="flex items-baseline justify-between gap-6 py-4">
-                  <span>
-                    <span className="block font-display text-xl font-semibold">{p.name}</span>
-                    <span className="mt-0.5 block text-sm text-cream/60">{p.blurb}</span>
-                  </span>
+              {nutPrices.rows.map((row) => (
+                <li key={row.name} className="flex items-baseline justify-between gap-6 py-4">
+                  <span className="font-display text-xl font-semibold">{row.name}</span>
                   <span className="shrink-0 text-right text-sm text-cream/60">
                     from{" "}
                     <span className="font-display text-lg font-semibold text-gold">
-                      {fromPrice(p)}
+                      {row.prices[0]}
                     </span>
                   </span>
                 </li>

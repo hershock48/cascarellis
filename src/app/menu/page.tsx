@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import Link from "next/link";
 import MenuSubnav from "@/components/MenuSubnav";
 import NutMark from "@/components/NutMark";
 import Photo from "@/components/Photo";
@@ -208,10 +207,11 @@ export default function MenuPage() {
 
               {section.id === "nuts" && (
                 <p className="mt-8 text-[0.98rem] text-ink/70">
-                  These are counter prices.{" "}
-                  <Link href="/nuts#shop" className="tap font-semibold text-red underline">
-                    Have them shipped
-                  </Link>
+                  To order nuts, call{" "}
+                  <a href={site.phoneHref} className="tap font-semibold text-red underline">
+                    {phoneNoWrap}
+                  </a>
+                  .
                 </p>
               )}
             </Reveal>

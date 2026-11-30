@@ -4,8 +4,6 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import OrderBar from "@/components/OrderBar";
-import CartDrawer from "@/components/CartDrawer";
-import { CartProvider } from "@/lib/cart";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/siteUrl";
 
@@ -39,8 +37,8 @@ const body = Inter({
   display: "swap",
 });
 
-/** The URL absolute metadata resolves against. The reasoning, and the
-    checkout route's use of the same answer, live in src/lib/siteUrl.ts. */
+/** The URL absolute metadata resolves against. The reasoning lives in
+    src/lib/siteUrl.ts. */
 const baseUrl = siteUrl();
 
 export const metadata: Metadata = {
@@ -99,7 +97,7 @@ const jsonLd = {
   "@type": "Restaurant",
   name: site.name,
   description: site.blurb,
-  url: site.url,
+  url: baseUrl,
   logo: `${baseUrl}/logo.png`,
   image: [`${baseUrl}/og/pizza.jpg`, `${baseUrl}/photos/pizza.jpg`, `${baseUrl}/logo.png`],
   telephone: site.phone,
@@ -121,7 +119,7 @@ const jsonLd = {
     reviewCount: site.reviews.count,
   },
   sameAs: [site.social.facebook, site.social.instagram, site.social.untappd],
-  hasMenu: `${site.url}/menu`,
+  hasMenu: `${baseUrl}/menu`,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -173,13 +171,10 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <CartProvider>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-          <OrderBar />
-          <CartDrawer />
-        </CartProvider>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <OrderBar />
       </body>
     </html>
   );

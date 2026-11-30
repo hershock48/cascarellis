@@ -1,7 +1,8 @@
 # Cascarelli's of Homer
 
-A rebuild of cascarellis.com for Cascarelli's of Homer, 103 E Main Street,
-Homer, Michigan. Built by [Glazed Web](https://glazedweb.com).
+A rebuild of the website for Cascarelli's of Homer, 103 E Main Street,
+Homer, Michigan, launching at cascarellisofhomer.com. Built by
+[Glazed Web](https://glazedweb.com).
 
 ## Approach
 
@@ -79,9 +80,10 @@ changed is the register.
 ## Stack
 
 Next.js 16 App Router, TypeScript, Tailwind v4. Every page is statically
-prerendered except `/drinks`, which revalidates every minute from the live
-bar feed. One route handler, Stripe Checkout for the nuts. `sharp` ships with
-Next and is what `tools/` uses for photos.
+prerendered; `/` and `/drinks` revalidate every minute from the live bar
+feed. There are no route handlers and no server state: the nuts are priced
+on the site and ordered by phone. `sharp` ships with Next and is what
+`tools/` uses for photos.
 
 ## Pages
 
@@ -98,8 +100,10 @@ book by phone, and the page says so.
   printed menu; the homepage trio; the nut and tap summaries
 - `src/data/bar.ts` — the full bar program: taps, wine, cocktails, zero proof
   (the snapshot; `src/data/liveBar.ts` overlays the Scooplist feed per section)
-- `src/data/shop.ts` — the nut shop catalog and shipping, at the menu's half
-  pound and pound prices
+- `src/data/site.ts` and `src/lib/siteUrl.ts` — the domain. Everything that
+  needs an absolute URL (structured data, the sitemap, share images) asks
+  `siteUrl()`, which prefers `NEXT_PUBLIC_SITE_URL`, then the host Vercel is
+  serving, then `site.url`.
 - `src/data/photos.ts` — photo slots
 
 Change the hours in one place and the header badge, footer, contact table and
@@ -121,7 +125,7 @@ Three marks, all Cascarelli's own, in `public/brand/`:
 - `wordmark.svg` and `wordmark-cream.svg` — the script over the tomato, from
   their vector PDF. Not on the site at the moment; kept because it is theirs.
 - `chef.png` — the peanut chef. He marks dishes that contain nuts, exactly as
-  he does on the printed menu, and stands beside the nut shop. He is not used
+  he does on the printed menu, and stands beside the nut prices. He is not used
   anywhere else, on purpose.
 
 The tab icon is the tomato from the wordmark. The old pizza-slice badge is
@@ -191,24 +195,47 @@ to the customers who took them.
    on The Wild Fire is missing a comma, The Honey Pie ends "hot honey
    drizzled", "jalapenos" on the Dill-icious Pig has no tilde, and the
    Protein price line reads `10" 2.00` without its dash.
-2. **Shipped nut prices.** The shop charges the menu's counter prices for the
-   half pound and the pound. Confirm that a shipped pound costs the same.
+2. **The family timeline.** Erin (the owners' daughter and niece, our
+   contact) asked on 30 Nov 2026 for her mother to be on it, "not just Ryan",
+   and her grandmother too. What we were told: her mother has always worked
+   at the restaurant and officially joined Bob and Ryan in 1995, and today
+   she and Ryan own and run it together; her grandmother worked in the
+   kitchen with Bob making pizzas from 1975 to 1994; Erin is the fourth
+   generation and will take over when they retire. Still needed before it
+   goes in `src/data/story.ts`: both women's names, how Erin's mother wants
+   her role described, whether Erin may be named, and whether the grandmother
+   is the Judy of the 1971 chapter (that chapter says 1971, Erin says 1975).
 3. **Photos** of the taps, the nuts and the banquet room.
-4. **Tax.** Stripe Tax is off until their accountant says which nuts are
-   taxable in Michigan. The drawer says tax is calculated at checkout; today
-   nothing is.
+
+## Online ordering for the nuts
+
+There is none, by the owners' decision (Erin, 30 Nov 2026): nobody is
+watching a website or an inbox often enough to fill orders, so nuts are
+priced on `/nuts` and ordered by calling. They plan online ordering for later.
+The cart, the Stripe Checkout route, the order drawer and the shop catalog
+were removed in the commit that made this change; the last commit on `main`
+that still has them is `b51ed9e`. If online ordering comes back, build it as
+part of the ordering system rather than restoring those files: the cart was
+a standalone patch, and the owners will want orders to land somewhere a
+person sees them.
 
 ## Before launch
 
 This is a spec build on a Glazed Web hostname, so it is deliberately
 invisible to search engines. The day it becomes their site:
 
-1. Remove the `X-Robots-Tag` header in `next.config.ts` and flip
+1. Register cascarellisofhomer.com (Kevin, invoiced to the client;
+   cascarellis.com is held by someone else), add it to the Vercel project and
+   point its DNS there.
+2. Set `NEXT_PUBLIC_SITE_URL=https://cascarellisofhomer.com` in Vercel and
+   redeploy, so the link card, structured data and sitemap resolve on it.
+3. Remove the `X-Robots-Tag` header in `next.config.ts` and flip
    `src/app/robots.ts` to allow. Both, same commit.
-2. Set `NEXT_PUBLIC_SITE_URL=https://cascarellis.com` in Vercel so the link
-   card and structured data resolve on their domain.
-3. Swap `STRIPE_SECRET_KEY` to the live key in their own Stripe account.
-4. Decide Stripe Tax with their accountant and turn on `automatic_tax`.
+4. Point whichever domain their current site is on at the new one with a 301,
+   update the website link on their Google Business Profile, and submit the
+   sitemap in Search Console.
+5. `STRIPE_SECRET_KEY` is no longer read by anything. Delete it from the
+   Vercel project's environment if it is set.
 
 ## Running it
 

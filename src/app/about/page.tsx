@@ -71,7 +71,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/nuts" className="btn-primary">
-              Order the nuts
+              See the nut prices
             </Link>
             <Link href="/menu" className="btn-outline">
               See the menu

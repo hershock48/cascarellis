@@ -1,74 +1,53 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import ProductCard from "@/components/ProductCard";
-import { products, shipping, formatUSD } from "@/data/shop";
+import { nutPrices } from "@/data/menu";
 import { site, phoneNoWrap } from "@/data/site";
+import { chapters } from "@/data/story";
 
 export const metadata: Metadata = {
-  title: "World Famous Specialty Nuts, Shipped",
+  title: "World Famous Specialty Nuts",
   description:
-    "Order Cascarelli's roasted red skin peanuts, Brazilian cashews, sriracha and honey cashews, cinnamon and sugar cashews, macadamias and maple glazed pecans. Shipped from Homer, Michigan.",
+    "Cascarelli's roasted peanuts, cashews, macadamias and maple glazed pecans, with prices. Call (517) 568-3502 to order.",
   alternates: { canonical: "/nuts" },
 };
 
-/* House favorites first, then the rest, in one even grid. The shop used
-   to run two wide cards over four narrow ones, and at four across the price
-   and the button no longer fit on a line. Six products make two rows of
-   three with room for both. */
-const ordered = [...products.filter((p) => p.featured), ...products.filter((p) => !p.featured)];
+/**
+ * Prices and a phone number. There is no cart on purpose: the owners will
+ * not have anyone watching a website or an inbox often enough to fill online
+ * orders (Erin, November 2026), so nuts are ordered by calling. Online
+ * ordering is planned for later and will come back as part of the ordering
+ * system, not as a patch on this page. The prices are not typed here: they
+ * are the printed menu's, read from src/data/menu.ts.
+ */
+const pushcart = chapters.find((c) => c.year === "1897");
 
 export default function NutsPage() {
   return (
     <>
       <PageHero
         kicker="Roasted in Homer since the 1960s"
-        title="World famous specialty nuts, now shipped."
-        intro="People have been driving here for these for sixty years. You no longer have to."
-        cta={false}
+        title="World famous specialty nuts"
+        intro="Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years."
+      />
+
+      <section
+        id="prices"
+        className="grain anchor-offset-plain relative overflow-hidden bg-cream-dim"
       >
-        <a href="#shop" className="btn-primary mt-8">
-          Shop the nuts
-        </a>
-      </PageHero>
-
-      {/* Shipping terms up front, where they reduce hesitation */}
-      <section className="border-b border-ink/10 bg-cream-dim">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-5 text-[0.92rem] sm:px-8 md:grid-cols-3">
-          <p>
-            <span className="font-semibold">Flat {formatUSD(shipping.flatRate)} shipping</span>
-            <span className="text-ink/65">, anywhere in the US</span>
-          </p>
-          <p>
-            <span className="font-semibold">
-              Free over {formatUSD(shipping.freeThreshold)}
-            </span>
-            <span className="text-ink/65"> automatically</span>
-          </p>
-          <p>
-            <span className="font-semibold">
-              Ships in {shipping.estimateDays.min} to {shipping.estimateDays.max} business days
-            </span>
-            <span className="text-ink/65">, roasted before it goes out</span>
-          </p>
-        </div>
-      </section>
-
-      {/* Shop */}
-      <section id="shop" className="grain anchor-offset-plain relative overflow-hidden bg-cream-dim">
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          {/* The peanut chef stands beside The Nuts on their printed menu,
-              and he stands beside the shop here. Decorative, so no alt. */}
+        <div className="relative mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+          {/* The peanut chef stands beside The Nuts on their printed menu, and
+              he stands beside the prices here. Decorative, so no alt. */}
           <div className="flex items-end justify-between gap-8">
             <div>
-              <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                Order nuts
+              <p className="eyebrow text-red">The nuts</p>
+              <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                Prices
               </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/70">
-                Fresh roasted daily using a method unchanged by the Cascarelli
-                family for over 90 years. Pick a size, add it to your order,
-                and check out.
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/70">
+                By the quarter pound, the half pound and the pound.
               </p>
             </div>
             <Image
@@ -81,48 +60,94 @@ export default function NutsPage() {
             />
           </div>
 
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {ordered.map((product, i) => (
-              <Reveal as="li" key={product.id} delay={(i % 3) * 80}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </ul>
+          <Reveal>
+            <table className="mt-10 w-full border-collapse text-left">
+              <caption className="sr-only">Nut prices by size</caption>
+              <thead>
+                <tr className="border-b border-ink/25">
+                  <th scope="col" className="eyebrow pb-3 text-ink/60">
+                    Nut
+                  </th>
+                  {nutPrices.sizes.map((size) => (
+                    <th
+                      key={size}
+                      scope="col"
+                      className="eyebrow whitespace-nowrap pb-3 pl-3 text-right text-ink/60"
+                    >
+                      {size}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {nutPrices.rows.map((row) => (
+                  <tr key={row.name}>
+                    <th scope="row" className="py-4 pr-3 text-left align-top font-normal">
+                      <span className="block font-display text-xl font-bold tracking-tight">
+                        {row.name}
+                      </span>
+                      {row.note && (
+                        <span className="mt-0.5 block text-sm text-ink/65">{row.note}</span>
+                      )}
+                    </th>
+                    {row.prices.map((price, i) => (
+                      <td
+                        key={i}
+                        className="whitespace-nowrap py-4 pl-3 text-right align-top font-display text-lg font-bold tabular-nums text-red"
+                      >
+                        {price}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
 
-          <p className="mt-10 text-center text-sm text-ink/65">
-            Payments handled by Stripe. We never see your card number. Questions
-            about an order?{" "}
-            <a href={site.phoneHref} className="font-semibold text-red underline">
+          {nutPrices.extras.map((item) => (
+            <div
+              key={item.name}
+              className="mt-2 flex items-baseline justify-between gap-6 border-t border-ink/25 pt-5"
+            >
+              <div>
+                <h3 className="font-display text-xl font-bold tracking-tight">{item.name}</h3>
+                {item.description && (
+                  <p className="mt-0.5 text-sm text-ink/65">{item.description}</p>
+                )}
+              </div>
+              {item.price && (
+                <span className="shrink-0 font-display text-lg font-bold tabular-nums text-red">
+                  {item.price}
+                </span>
+              )}
+            </div>
+          ))}
+
+          <div className="mt-12 border-t border-ink/25 pt-10 sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <p className="font-display text-2xl font-semibold leading-snug sm:max-w-md sm:text-3xl">
+              To order, call {phoneNoWrap}.
+            </p>
+            <a href={site.phoneHref} className="btn-primary mt-6 sm:mt-0 sm:shrink-0">
               Call {phoneNoWrap}
             </a>
-          </p>
-        </div>
-      </section>
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid gap-12 border-t border-ink/10 pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow text-red">Roasted here</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
-              The cashews and the red skins are the ones people come back for
-            </h2>
-            <p className="mt-5 text-[1.05rem] leading-relaxed text-ink/70">
-              Everything is roasted here and salted while it is still warm.
-              Nothing sits. Orders go out fresh, which is the entire reason
-              these are worth shipping.
-            </p>
-          </Reveal>
-          <Reveal delay={110}>
-            <p className="mt-0 text-[1.05rem] leading-relaxed text-ink/70 lg:mt-14">
-              Holiday tins and larger orders are easiest over the phone. Call
-              in November rather than the third week of December.
-            </p>
-            <a href={site.phoneHref} className="btn-secondary mt-7">
-              Call about a large order
-            </a>
-          </Reveal>
+          </div>
         </div>
       </section>
 
+      {pushcart && (
+        <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <Reveal className="max-w-3xl">
+            <p className="eyebrow text-red">Roasted here</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              It started on a pushcart in Albion
+            </h2>
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-ink/70">{pushcart.body}</p>
+            <Link href="/about" className="btn-secondary mt-7">
+              Read the family story
+            </Link>
+          </Reveal>
+        </section>
+      )}
     </>
   );
 }
