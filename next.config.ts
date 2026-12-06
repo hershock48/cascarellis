@@ -1,22 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // NOINDEX, DELIBERATELY, UNTIL THIS IS THEIR SITE.
-  //
-  // This is a spec build: a full copy of a real business's content, their menu, their
-  // history, their photographs, served from a hostname that is not theirs. Letting search
-  // engines index it does two kinds of damage. It puts a duplicate of cascarellis.com on a
-  // Glazed Web domain, which competes with the client we are trying to win; and a prospect
-  // who finds their own content ranking under someone else's name has a fair complaint.
-  //
-  // src/app/robots.ts allowed everything, which is the right posture for a launched site and
-  // the wrong one for a pitch. That file now disallows, and this header is the belt to its
-  // braces: robots.txt is a request that well-behaved crawlers honour, X-Robots-Tag is an
-  // instruction on every response, and the two disagree less often than one of them gets
-  // forgotten.
-  //
-  // Remove BOTH on the day it becomes their site, and not before. It is on the before-launch
-  // checklist in the README.
   // 90 is for the homepage hero only. The neon photograph reached us as a
   // phone screenshot, already compressed twice, and re-encoding it at the
   // default 75 on top of that showed. Next 16 serves only listed qualities.
@@ -27,9 +11,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/events", destination: "/reservations", permanent: true }];
   },
+  // LIVE ON cascarellisofhomer.com SINCE 6 DECEMBER 2026, AND ONLY THERE.
+  //
+  // Until then every response carried X-Robots-Tag: noindex, because this was a spec build:
+  // a copy of a real business's menu, history and photographs on a Glazed Web hostname.
+  // The header still goes out on every host that is not their domain. The same deployment
+  // answers on cascarellis.glazedweb.com, cascarellis.vercel.app and each preview URL, and
+  // none of those should turn up in a search beside the real one. Their domain, with or
+  // without www, is the one host that is left alone. src/app/robots.ts allows crawling
+  // everywhere so that a crawler on another host can fetch a page and read this header.
   async headers() {
     return [
-      { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: "(?:www\\.)?cascarellisofhomer\\.com" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };

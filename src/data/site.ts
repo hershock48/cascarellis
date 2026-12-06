@@ -6,11 +6,12 @@ export const site = {
   blurb:
     "Serving Homer since 1935. Homemade pizzas, sandwiches, burgers, soups and salads made with fresh, locally sourced ingredients, plus our world famous specialty nuts.",
   established: 1935,
-  /** Where the site lives once it launches. cascarellis.com is held by
-      someone else and would cost a broker's fee to even ask about (November
-      2026), so it is cascarellisofhomer.com. A fallback only: siteUrl() in
-      src/lib/siteUrl.ts prefers the host Vercel is actually serving. */
-  url: "https://cascarellisofhomer.com",
+  /** Where the site lives, since 6 December 2026. cascarellis.com is held
+      by someone else and would cost a broker's fee to even ask about. The
+      www host is the primary one in Vercel; the bare domain forwards to it.
+      A fallback only: siteUrl() in src/lib/siteUrl.ts prefers
+      NEXT_PUBLIC_SITE_URL, which is set to this same address in Vercel. */
+  url: "https://www.cascarellisofhomer.com",
   phone: "(517) 568-3502",
   phoneHref: "tel:+15175683502",
   address: {

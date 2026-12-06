@@ -1,18 +1,15 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/siteUrl";
 
 /**
- * Disallow everything while this is a spec build. See the note in next.config.ts: this is a
- * copy of a real business's content on a hostname that is not theirs, so indexing it would
- * put a duplicate of cascarellis.com on a Glazed Web domain and compete with the client.
- *
- * No sitemap is advertised for the same reason — pointing crawlers at a full URL list while
- * asking them not to index is a mixed signal. app/sitemap.ts still exists and starts working
- * again the moment this is reverted.
- *
- * Flip to `allow: "/"` and restore the sitemap line on the day it becomes their site.
+ * Allow everything and name the sitemap: the site launched on its own domain
+ * on 6 December 2026. This file is the same on every host the deployment
+ * answers on, so keeping the Glazed Web and preview hostnames out of search
+ * is the job of the X-Robots-Tag header in next.config.ts, not of this file.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" },
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }

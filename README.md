@@ -1,7 +1,7 @@
 # Cascarelli's of Homer
 
 A rebuild of the website for Cascarelli's of Homer, 103 E Main Street,
-Homer, Michigan, launching at cascarellisofhomer.com. Built by
+Homer, Michigan, live at cascarellisofhomer.com since 6 December 2026. Built by
 [Glazed Web](https://glazedweb.com).
 
 ## Approach
@@ -219,22 +219,26 @@ part of the ordering system rather than restoring those files: the cart was
 a standalone patch, and the owners will want orders to land somewhere a
 person sees them.
 
-## Before launch
+## Launch
 
-This is a spec build on a Glazed Web hostname, so it is deliberately
-invisible to search engines. The day it becomes their site:
+Live on cascarellisofhomer.com since 6 December 2026. Kevin registered the
+domain through Vercel (renews yearly, invoiced to the client) and attached it
+to the project; www is the primary host and the bare domain forwards to it.
 
-1. Register cascarellisofhomer.com (Kevin, invoiced to the client;
-   cascarellis.com is held by someone else), add it to the Vercel project and
-   point its DNS there.
-2. Set `NEXT_PUBLIC_SITE_URL=https://cascarellisofhomer.com` in Vercel and
-   redeploy, so the link card, structured data and sitemap resolve on it.
-3. Remove the `X-Robots-Tag` header in `next.config.ts` and flip
-   `src/app/robots.ts` to allow. Both, same commit.
-4. Point whichever domain their current site is on at the new one with a 301,
-   update the website link on their Google Business Profile, and submit the
-   sitemap in Search Console.
-5. `STRIPE_SECRET_KEY` is no longer read by anything. Delete it from the
+- `NEXT_PUBLIC_SITE_URL=https://www.cascarellisofhomer.com` is set in Vercel
+  for production, so the link card, structured data, canonical links and the
+  sitemap resolve on it.
+- Search engines may index their domain and nothing else. `next.config.ts`
+  still sends `X-Robots-Tag: noindex` on every other host this deployment
+  answers on (cascarellis.glazedweb.com, cascarellis.vercel.app, previews).
+  `src/app/robots.ts` allows crawling and names the sitemap.
+
+Still to do, none of it in this repository:
+
+1. Point whichever domain their old site is on at the new one with a 301.
+2. Update the website link on their Google Business Profile and Facebook
+   page, and submit the sitemap in Search Console.
+3. `STRIPE_SECRET_KEY` is no longer read by anything. Delete it from the
    Vercel project's environment if it is set.
 
 ## Running it
