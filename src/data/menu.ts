@@ -687,7 +687,7 @@ export const menu: MenuSection[] = [
     id: "family-tree",
     title: "Family Tree",
     note: "All Family Tree entrees are served with toasty garlic bread & side caesar salad.",
-    photos: ["steakAlfredo"],
+    photos: ["chickenCapresePasta", "steakAlfredo"],
     items: [
       {
         name: "Ma DiBiasi’s Lasagna",

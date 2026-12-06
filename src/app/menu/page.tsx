@@ -18,29 +18,33 @@ export const metadata: Metadata = {
 /* A section's photographs sit between its blurb and its items. Only slots
    with a real file render: a placeholder naming a missing shot belongs on the
    homepage where the layout depends on it, not between menu items where it
-   would read as a dish that is out. One shot runs wide; two or three share a
-   row at sm and lg so the portrait phone photos crop to plates, not sills. */
+   would read as a dish that is out. One shot runs wide; three share a row at
+   sm and lg so the portrait phone photos crop to plates, not sills. Two sit
+   side by side at every width, square on a phone: stacked, they were two
+   full screens of photograph before the first dish. */
 function SectionPhotos({ keys }: { keys?: PhotoKey[] }) {
   const shots = (keys ?? []).filter((k) => photos[k].src);
   if (shots.length === 0) return null;
   const cols =
-    shots.length >= 3 ? "sm:grid-cols-2 lg:grid-cols-3" : shots.length === 2 ? "sm:grid-cols-2" : "";
+    shots.length >= 3 ? "sm:grid-cols-2 lg:grid-cols-3" : shots.length === 2 ? "grid-cols-2" : "";
   const sizes =
     shots.length >= 3
       ? "(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
       : shots.length === 2
-        ? "(min-width: 640px) 36rem, 100vw"
+        ? "(min-width: 1152px) 34rem, 50vw"
         : "(min-width: 1024px) 56rem, 100vw";
   return (
     <Reveal>
-      <div className={`mt-8 grid gap-4 ${cols}`}>
+      <div className={`mt-8 grid gap-3 sm:gap-4 ${cols}`}>
         {shots.map((k) => (
           <Photo
             key={k}
             name={k}
-            ratio={shots.length === 1 ? "wide" : "feature"}
+            ratio={shots.length === 1 ? "wide" : shots.length === 2 ? "square" : "feature"}
             sizes={sizes}
-            className={shots.length === 1 ? "lg:max-w-4xl" : ""}
+            className={
+              shots.length === 1 ? "lg:max-w-4xl" : shots.length === 2 ? "sm:aspect-[4/3]" : ""
+            }
           />
         ))}
       </div>
@@ -171,8 +175,8 @@ export default function MenuPage() {
               </p>
             )}
 
-            {/* Two or more photographs run as a row above the dishes. One
-                photograph, which is every section today, does not get a row
+            {/* Two or more photographs run as a row above the dishes
+                (Family Tree has two). One photograph does not get a row
                 to itself: it used to fill the whole screen before the first
                 dish. It sits in the grid instead, top right, as tall as the
                 first three dishes beside it. On a phone it leads the list. */}

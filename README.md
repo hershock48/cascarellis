@@ -164,6 +164,11 @@ that tops out at 572px, so it is never painted wider than the file has
 pixels, on a retina screen included. That is why it is not larger. With the
 photographer's original it could be.
 
+A seventh plate came in December 2026: the Chicken Caprese Pasta, held up
+by the hours sign. It sits beside the steak alfredo at the top of Family
+Tree on `/menu`, the first section with two photographs; the pair run side
+by side at every width, square on a phone.
+
 Still to shoot, in the order they matter: the tap wall, the nuts, the dining
 room with people in it, and the banquet room set for a party. Frankie's Pie, the Flat Iron
 Steak Salad and the Big T Burger would earn a place on the homepage with a

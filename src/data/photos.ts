@@ -72,6 +72,17 @@ export const photos = {
     position: "50% 84%",
   } satisfies Photo,
 
+  /* Sent by the owners in December 2026, the bowl held up in front of the
+     hours sign by the door. It is the Chicken Caprese Pasta by the menu's
+     own description: cavatappi, pesto, grilled chicken, diced tomato,
+     balsamic glaze. */
+  chickenCapresePasta: {
+    src: "/photos/chicken-caprese-pasta.jpg",
+    alt: "Chicken Caprese Pasta: cavatappi in pesto with grilled chicken, diced tomato, basil and a balsamic drizzle, with garlic toast, held up outside Cascarelli's",
+    brief: "The Chicken Caprese Pasta, three quarter angle",
+    position: "50% 82%",
+  } satisfies Photo,
+
   /* ── The place ─────────────────────────────────────────────────────────
      Supplied by the owners, November 2026. The first photographs on the
      site that are not of a plate. The storefront is a tall frame and runs
