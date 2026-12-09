@@ -1,45 +1,166 @@
 /**
  * BAR DATA
  *
- * Transcribed from photos of the printed in-house menus (August 2026): the
- * clipboard drink menu, the Imperial Beverage wine list, and the tap list.
- * The tap list rotates constantly, so treat it as a snapshot, not gospel.
- * Prices are as printed. Update here and every page renders the change.
+ * Transcribed from photos of the printed in-house menus: the clipboard drink
+ * menu and the Imperial Beverage wine list (August 2026), and the tap list
+ * (front and back, December 2026). The tap list rotates constantly, so treat
+ * it as a snapshot, not gospel. Prices are as printed. Update here and every
+ * page renders the change.
+ *
+ * The live site reads the bar from Scooplist (liveBar.ts) and falls back to
+ * this file. tools/populate-scooplist.mjs pushes this file into Scooplist.
  */
+
+import type { PhotoKey } from "@/data/photos";
 
 export type Tap = {
   name: string;
   brewery: string;
   abv?: string;
   local?: boolean;
+  /** The printed tap list's line under the beer, in their words. */
+  note?: string;
   /** Last call — still pouring, but the keg is nearly blown. Only ever set
       by the live feed (liveTaps.ts); the static snapshot cannot know it. */
   low?: boolean;
 };
 
-/** `local` marks the hometown pour: the printed tap list itself reads
-    "Odd Brothers Craft Cider ~ Homer", so the badge is sourced, not assumed. */
-export const tapList: Tap[] = [
-  { name: "M-43 Orange Cream", brewery: "Old Nation Brewery", abv: "6.8%" },
-  { name: "Bell's Flyover Lager", brewery: "Bell's Brewery", abv: "4.5%" },
-  { name: "Tulip Time Ale", brewery: "Big Lake Brewery", abv: "4.2%" },
-  { name: "Salted Caramel Porter", brewery: "Pigeon Hill Brewing Co.", abv: "6%" },
-  { name: "Rubaeus on Nitro", brewery: "Founders Brewing", abv: "5.7%" },
-  { name: "Wild Bill's Non-Alc Root Beer", brewery: "Wild Bill's Craft Beverage Co." },
-  { name: "Short's Soft Parade Shandy", brewery: "Short's Brewing", abv: "3.2%" },
-  { name: "Strawberry Blonde Ale", brewery: "Arbor Brewing Co.", abv: "6.8%" },
-  { name: "Pineapple IPA", brewery: "Three Blondes Brewing", abv: "7.5%" },
-  { name: "Pabst Blue Ribbon", brewery: "Pabst Brewing" },
-  { name: "Razzmanien Devil", brewery: "Two Bandits Brewing", abv: "4.7%" },
-  { name: "Bell's Oberon", brewery: "Bell's Brewery", abv: "5.8%" },
-  { name: "Wake & Lake Pilsner", brewery: "Three Blondes Brewing", abv: "5.5%" },
-  { name: "Bell's Two Hearted", brewery: "Bell's Brewery", abv: "7.0%" },
-  { name: "Millions of Peaches", brewery: "Odd Brothers Craft Cider", abv: "6.5%", local: true },
-  { name: "English Drizzle", brewery: "Ramshackle Brewing", abv: "7.1%" },
-  { name: "Bell's Amber", brewery: "Bell's Brewery", abv: "5.8%" },
-  { name: "Dirty Blonde", brewery: "Atwater Brewing" },
-  { name: "Vanilla Java Porter", brewery: "Atwater Brewing", abv: "5.0%" },
-  { name: "All Day IPA", brewery: "Founders Brewing", abv: "4.7%" },
+/**
+ * When the snapshots below were transcribed. liveBar.ts shows the live board
+ * only once it has changed since then, so a new printed list goes on the
+ * site the day it is transcribed, and the board takes over again the moment
+ * anyone puts a drink on or takes one off. Move it whenever tapList or
+ * holidayCocktails is retranscribed.
+ */
+export const BAR_SNAPSHOT_AS_OF = Date.UTC(2026, 11, 9, 5); // 9 Dec 2026, midnight in Homer
+
+/**
+ * The printed tap list, December 2026, front then back, in its order, with
+ * its names, ABVs and descriptions as printed. Twenty handles.
+ * `local` marks the hometown pours: the print reads "Odd Brothers (Homer,
+ * MI)" on both of them, so the badge is sourced, not assumed.
+ * `formerly` is the name the same beer had on the August board; the sync
+ * script renames that library entry rather than adding a second one.
+ */
+export const tapList: (Tap & { formerly?: string })[] = [
+  {
+    name: "M-43 IPA",
+    brewery: "Old Nation Brewery",
+    abv: "6.8%",
+    note: "This beer is the perfect mix of top-grade malt, hops & MI water. Citrus and tropical notes of Pineapple, Mango and Grapefruit.",
+  },
+  {
+    name: "Daily Grind",
+    brewery: "Pigeon Hill Brewing Company",
+    abv: "5.0%",
+    note: "American Blonde/Golden Ale. Brewed with snickerdoodle coffee from Magnum Coffee. Balanced flavor of coffee, hazelnut & cinnamon.",
+  },
+  {
+    name: "Low Hanging Fruit",
+    brewery: "Ore Dock Brewing Company",
+    abv: "6.5%",
+    note: "Fresh Michigan Blueberry Cream Ale. Lots of Flavor!",
+  },
+  {
+    name: "Salted Caramel Porter",
+    brewery: "Pigeon Hill Brewing Company",
+    abv: "6.0%",
+    note: "Light bodied American porter blended with caramel and salt. Delicious!",
+  },
+  {
+    name: "Vanilla Java Porter",
+    brewery: "Atwater Brewery",
+    abv: "5.0%",
+    note: "English style porter with a sweet-vanilla coffee house java.",
+  },
+  {
+    name: "Dirty Blonde",
+    brewery: "Atwater Brewery",
+    abv: "4.5%",
+    note: "Wheat Ale brewed with orange peel and coriander.",
+  },
+  {
+    name: "Darkhorse Raspberry",
+    brewery: "Darkhorse Brewery",
+    abv: "5.0%",
+    note: "Raspberry fruit ale",
+  },
+  {
+    name: "English Drizzle",
+    brewery: "Ramshackle Brewery",
+    abv: "7.1%",
+    note: "English IPA that stands out with its rich toffee and caramel flavors. Gluten Free",
+  },
+  {
+    name: "Fistfull of Cherries Cider",
+    brewery: "Odd Brothers",
+    abv: "6.5%",
+    local: true,
+    note: "Small batch cherry-infused sweet hard cider.",
+  },
+  { name: "Papa Swope's N/A Rootbeer", brewery: "Odd Brothers", local: true },
+  {
+    name: "Fudgie Oatmeal Stout",
+    brewery: "Big Lake Brewery",
+    abv: "6.0%",
+    note: "Oatmeal stout Blended with cocoa nibs and vanilla beans.",
+  },
+  {
+    name: "Rubaeus (Nitro)",
+    formerly: "Rubaeus on Nitro",
+    brewery: "Founder's Brewery",
+    abv: "5.7%",
+    note: "Nitro Rubaeus tastes like a smooth, creamy and vibrant raspberry milkshake combined with a tart, refreshing fruit ale.",
+  },
+  {
+    name: "All Day IPA",
+    brewery: "Founder's Brewery",
+    abv: "4.7%",
+    note: "Session IPA with a refreshing crisp taste citrusy aroma with a balanced hop forward flavor.",
+  },
+  {
+    name: "Short's Soft Parade",
+    brewery: "Short's Brewing",
+    abv: "7.5%",
+    note: "A Fruit Ale with blueberries, strawberries, raspberries and blackberries.",
+  },
+  {
+    name: "Short's Pure Michigan Fall IPA",
+    brewery: "Short's Brewing",
+    abv: "4.1%",
+    note: "Seasonal American India Pale Ale brewed with 100% Michigan grown ingredients.",
+  },
+  {
+    name: "Local's Cran-Orange",
+    brewery: "Short's Brewing",
+    abv: "4.2%",
+    note: "Fresh cranberries and orange juice. Fresh & fruity!",
+  },
+  {
+    name: "Bell's Amber Ale",
+    formerly: "Bell's Amber",
+    brewery: "Bell's Brewery",
+    abv: "5.8%",
+    note: "A perfect mixture of toasted grain and light caramel notes with a range of floral, citrus and herbal hops.",
+  },
+  {
+    name: "Bell's Two Hearted",
+    brewery: "Bell's Brewery",
+    abv: "7.0%",
+    note: "Piney, Malty and bitter-forward with hints of citrus.",
+  },
+  {
+    name: "Bell's Oberon Eclipse",
+    brewery: "Bell's Brewery",
+    abv: "6.3%",
+    note: "Seasonal fall/winter citrus wheat ale. A darker and richer take on the classic Oberon.",
+  },
+  {
+    name: "Pabst Blue Ribbon",
+    brewery: "Pabst Brewing Company",
+    abv: "4.7%",
+    note: "A Cascarelli tradition since 1935. Back in the day Frank Cascarelli had two tap handles, Pabst Blue Ribbon and Pabst Blue Ribbon.",
+  },
 ];
 
 export const tapNotes = {
@@ -297,6 +418,46 @@ export const wineList: WineSection[] = [
 ];
 
 export type Drink = { name: string; price: string; note?: string };
+
+/**
+ * The holiday cocktails, launched Saturday 6 December 2026, from the six
+ * photographs the owners posted. The photos carry the names and nothing
+ * else, so there are no prices or recipes here until the owners give them:
+ * a price set on the drink in Scooplist shows up on the site by itself.
+ * Each name's photograph is matched in holidayPhoto() below.
+ */
+export type HolidayDrink = { name: string; price?: string; note?: string };
+
+export const holidayCocktails: HolidayDrink[] = [
+  { name: "Santa's Sangria" },
+  { name: "Merry Berry Mule" },
+  { name: "Mistletoe Margarita" },
+  { name: "The Polar-Espresso Martini" },
+  { name: "Eggnog Martini" },
+  { name: "Peppermint White Russian" },
+];
+
+/**
+ * A holiday drink's photograph, by name, so a drink renamed or added in
+ * Scooplist still finds its picture when the words match, and simply has
+ * none when they do not. Case, punctuation and a leading "The" are ignored.
+ */
+const HOLIDAY_PHOTOS: Record<string, PhotoKey> = {
+  santassangria: "santasSangria",
+  merryberrymule: "merryBerryMule",
+  mistletoemargarita: "mistletoeMargarita",
+  polarespressomartini: "polarEspressoMartini",
+  eggnogmartini: "eggnogMartini",
+  peppermintwhiterussian: "peppermintWhiteRussian",
+};
+
+export function holidayPhoto(name: string): PhotoKey | null {
+  const key = name
+    .toLowerCase()
+    .replace(/^the\s+/, "")
+    .replace(/[^a-z0-9]/g, "");
+  return HOLIDAY_PHOTOS[key] ?? null;
+}
 
 export type DrinkSection = { id: string; title: string; blurb?: string; items: Drink[] };
 

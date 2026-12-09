@@ -7,6 +7,8 @@ import { barData } from "@/data/liveBar";
 import { site, fullAddress, hoursSummary, mapsUrl, phoneNoWrap } from "@/data/site";
 import { bestSellers, nuts, nutPrices, drinks } from "@/data/menu";
 import { chapters } from "@/data/story";
+import { holidayPhoto } from "@/data/bar";
+import type { PhotoKey } from "@/data/photos";
 
 /**
  * One ground, the whole page: ink. The type and a hairline do the
@@ -47,8 +49,14 @@ function Rule() {
 export default async function Home() {
   /* The same feed /drinks renders from, with the same fallback: if the bar's
      board cannot be reached this is the snapshot in bar.ts, never a gap. */
-  const { taps } = await barData();
+  const { taps, holiday } = await barData();
   const pouring = taps.slice(0, TAP_PREVIEW);
+  /* While the holiday cocktails are on, three of their photographs sit under
+     the taps. Out of season the list is empty and the row is not drawn. */
+  const holidayShots = holiday
+    .map((d) => ({ name: d.name, photo: holidayPhoto(d.name) }))
+    .filter((d): d is { name: string; photo: PhotoKey } => d.photo !== null)
+    .slice(0, 3);
 
   return (
     <div className="bg-ink text-cream">
@@ -312,6 +320,40 @@ export default async function Home() {
             )}
           </Reveal>
         </div>
+
+        {holidayShots.length > 0 && (
+          <div className="mt-14 border-t border-cream/10 pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Eyebrow>For the holidays</Eyebrow>
+                <h3 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+                  Holiday cocktails
+                </h3>
+              </div>
+              <Link href="/drinks#holiday" className="btn-outline btn-sm">
+                See all {holiday.length}
+                <span aria-hidden>&rarr;</span>
+              </Link>
+            </div>
+            <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
+              {holidayShots.map((d, i) => (
+                <Reveal as="li" key={d.name} delay={i * 90}>
+                  <Link href="/drinks#holiday" className="group block">
+                    <Photo
+                      name={d.photo}
+                      ratio="tall"
+                      tone="dark"
+                      sizes="(min-width: 1152px) 22rem, 31vw"
+                    />
+                    <span className="mt-3 block font-display text-sm font-semibold leading-tight sm:text-xl">
+                      {d.name}
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Visit: where, whether a group can book, and the map, in three

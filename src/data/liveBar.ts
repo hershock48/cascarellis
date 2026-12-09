@@ -5,10 +5,13 @@ import {
   wineList,
   cocktails,
   zeroProof,
+  holidayCocktails,
+  BAR_SNAPSHOT_AS_OF,
   type Tap,
   type Wine,
   type WineSection,
   type DrinkSection,
+  type HolidayDrink,
 } from "@/data/bar";
 
 /**
@@ -29,6 +32,7 @@ import {
  * populate script in tools/ and the client file carry the same list):
  *
  *   taps:On Tap
+ *   holiday:Holiday Cocktails      (December 2026; empty out of season)
  *   spumante:Wine - Spumante
  *   bianco:Wine - Bianco e Rosato
  *   rosso:Wine - Rosso
@@ -45,8 +49,20 @@ import {
  *    labeled Glass and Bottle; tasting notes as the description.
  *  - Cocktails and zero-proof carry one size labeled "Each"; an item note
  *    (e.g. "Made with vodka or gin") is the description.
- *  - Taps: producer is the brewery, abv is abv, the "local" tag marks the
- *    hometown pour, low = last call. onDeck is rendered under the taps.
+ *  - Taps: producer is the brewery, abv is abv, the description is the
+ *    printed list's line under the beer, the "local" tag marks the hometown
+ *    pour, low = last call. onDeck is rendered under the taps.
+ *  - Holiday cocktails: like the cocktails, except the price is optional
+ *    (the owners launched them with photographs and no prices). An empty
+ *    holiday board means the season is over and the section disappears.
+ *
+ * WHICH WINS for the taps and the holiday cocktails, the two lists that
+ * change by the season: the live board, once it has changed since bar.ts
+ * was last transcribed (BAR_SNAPSHOT_AS_OF against the feed's updatedAt,
+ * which is the last time a drink went on or came off). Until then the new
+ * printed list in bar.ts. So a list the owners hand over goes up the day it
+ * is transcribed, without waiting on someone with the PIN to retype it, and
+ * the board takes over again the first time the bar uses it.
  */
 
 const LOCATION = "homer";
@@ -68,21 +84,24 @@ type Feed = { updatedAt: number | null; boards: FeedBoard[]; onDeck?: FeedFlavor
 export type BarData = {
   taps: Tap[];
   onDeck: Tap[];
+  /** Empty when it is not the season; the pages then show nothing for it. */
+  holiday: HolidayDrink[];
   wineList: WineSection[];
   cocktails: DrinkSection[];
   zeroProof: DrinkSection[];
   /** Which halves are live; anything not live is the bar.ts snapshot. */
-  live: { taps: boolean; wine: boolean; cocktails: boolean; zeroProof: boolean };
+  live: { taps: boolean; holiday: boolean; wine: boolean; cocktails: boolean; zeroProof: boolean };
   updatedAt: number | null;
 };
 
 const STATIC_BAR: BarData = {
   taps: tapList,
   onDeck: [],
+  holiday: holidayCocktails,
   wineList,
   cocktails,
   zeroProof,
-  live: { taps: false, wine: false, cocktails: false, zeroProof: false },
+  live: { taps: false, holiday: false, wine: false, cocktails: false, zeroProof: false },
   updatedAt: null,
 };
 
@@ -111,7 +130,16 @@ function toTap(f: FeedFlavor): Tap {
     brewery: f.producer,
     abv: abv ? (abv.endsWith("%") ? abv : `${abv}%`) : undefined,
     local: f.tags.some((t) => t.toLowerCase() === "local"),
+    note: f.description.trim() || undefined,
     low: f.low || undefined,
+  };
+}
+
+function toHoliday(f: FeedFlavor): HolidayDrink {
+  return {
+    name: f.name,
+    price: f.sizes[0]?.price?.trim() || undefined,
+    note: f.description.trim() || undefined,
   };
 }
 
@@ -196,7 +224,14 @@ export async function barData(): Promise<BarData> {
     return STATIC_BAR;
   }
 
-  const taps = board(feed, "taps").map(toTap);
+  // The board, once it has moved since bar.ts was transcribed (see WHICH
+  // WINS above). An empty taps board never wins: twenty handles do not all
+  // go dry at once, so that is a misconfigured board, not an empty bar.
+  const fresh = typeof feed.updatedAt === "number" && feed.updatedAt >= BAR_SNAPSHOT_AS_OF;
+  const liveTaps = board(feed, "taps").map(toTap);
+  const taps = fresh ? liveTaps : [];
+  const holidayBoard = feed.boards.some((b) => b.key === "holiday");
+  const holidayLive = fresh && holidayBoard;
   const wine = liveWineList(feed);
   const cocktailSections = liveSections(feed, cocktails);
   const zeroProofSections = liveSections(feed, zeroProof);
@@ -204,11 +239,13 @@ export async function barData(): Promise<BarData> {
   return {
     taps: taps.length > 0 ? taps : tapList,
     onDeck: taps.length > 0 ? (feed.onDeck ?? []).map(toTap) : [],
+    holiday: holidayLive ? board(feed, "holiday").map(toHoliday) : fresh ? [] : holidayCocktails,
     wineList: wine ?? wineList,
     cocktails: cocktailSections ?? cocktails,
     zeroProof: zeroProofSections ?? zeroProof,
     live: {
       taps: taps.length > 0,
+      holiday: holidayLive,
       wine: wine !== null,
       cocktails: cocktailSections !== null,
       zeroProof: zeroProofSections !== null,

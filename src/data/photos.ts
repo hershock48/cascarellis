@@ -83,6 +83,50 @@ export const photos = {
     position: "50% 82%",
   } satisfies Photo,
 
+  /* ── The holiday cocktails ────────────────────────────────────────────
+     The owners' own photographs, December 2026, each a drink on the brick
+     sill by the front window beside a little tinsel tree, with the drink's
+     name printed across the top. They come in cropped below that printed
+     name (the card says it underneath) to a 4:5 frame. The bar.ts helper
+     holidayPhoto() finds each one by the drink's name. */
+
+  santasSangria: {
+    src: "/photos/santas-sangria.jpg",
+    alt: "Santa's Sangria, a deep red drink in a stemmed glass with orange, cranberries and rosemary",
+    brief: "Santa's Sangria",
+    position: "50% 40%",
+  } satisfies Photo,
+
+  merryBerryMule: {
+    src: "/photos/merry-berry-mule.jpg",
+    alt: "Merry Berry Mule in a hammered metal mug with cranberries, lime and rosemary",
+    brief: "Merry Berry Mule",
+  } satisfies Photo,
+
+  mistletoeMargarita: {
+    src: "/photos/mistletoe-margarita.jpg",
+    alt: "Mistletoe Margarita, a red drink over ice with a sugared rim, cranberries, lime and rosemary",
+    brief: "Mistletoe Margarita",
+  } satisfies Photo,
+
+  polarEspressoMartini: {
+    src: "/photos/polar-espresso-martini.jpg",
+    alt: "The Polar-Espresso Martini with a foamy top, red sprinkles and a candy cane",
+    brief: "The Polar-Espresso Martini",
+  } satisfies Photo,
+
+  eggnogMartini: {
+    src: "/photos/eggnog-martini.jpg",
+    alt: "Eggnog Martini dusted with cinnamon",
+    brief: "Eggnog Martini",
+  } satisfies Photo,
+
+  peppermintWhiteRussian: {
+    src: "/photos/peppermint-white-russian.jpg",
+    alt: "Peppermint White Russian topped with whipped cream, red sugar and a candy cane",
+    brief: "Peppermint White Russian",
+  } satisfies Photo,
+
   /* ── The place ─────────────────────────────────────────────────────────
      Supplied by the owners, November 2026. The first photographs on the
      site that are not of a plate. The storefront is a tall frame and runs

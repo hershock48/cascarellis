@@ -98,8 +98,9 @@ book by phone, and the page says so.
 - `src/data/site.ts` — hours, address, phone, socials, reservations
 - `src/data/menu.ts` — the whole menu with prices, transcribed from their 2026
   printed menu; the homepage trio; the nut and tap summaries
-- `src/data/bar.ts` — the full bar program: taps, wine, cocktails, zero proof
-  (the snapshot; `src/data/liveBar.ts` overlays the Scooplist feed per section)
+- `src/data/bar.ts` — the full bar program: taps, the holiday cocktails, wine,
+  cocktails, zero proof (the snapshot; `src/data/liveBar.ts` overlays the
+  Scooplist feed per section)
 - `src/data/site.ts` and `src/lib/siteUrl.ts` — the domain. Everything that
   needs an absolute URL (structured data, the sitemap, share images) asks
   `siteUrl()`, which prefers `NEXT_PUBLIC_SITE_URL`, then the host Vercel is
@@ -240,6 +241,31 @@ Still to do, none of it in this repository:
    page, and submit the sitemap in Search Console.
 3. `STRIPE_SECRET_KEY` is no longer read by anything. Delete it from the
    Vercel project's environment if it is set.
+
+## The bar, the board and a new printed list
+
+The bar lives on the owners' Scooplist board at
+`cascarellistaps.glazedweb.com` (`/case` on a phone, PIN-gated), and
+`/drinks` and the homepage read it every minute. `src/data/bar.ts` is the
+snapshot the site falls back to.
+
+When the owners hand over a new printed tap list:
+
+1. Retranscribe `tapList` (and `holidayCocktails`, in season) in
+   `src/data/bar.ts`, and move `BAR_SNAPSHOT_AS_OF` to today. The site shows
+   the new list as soon as it deploys, because the board has not changed
+   since that date.
+2. Push it to the board, the same day: `tools/populate-scooplist.mjs` with
+   `--only taps,holiday --replace` (the header has the command; it needs the
+   PIN in your own terminal, and `--dry-run` shows the changes first). From
+   then on the board is the source again, and the owners keep it current.
+
+The holiday cocktails (December 2026) are their own board, `holiday`, in
+`SCOOPLIST_CATEGORIES` on the `cascarellis-taps` project. While it has drinks
+on it, `/drinks` opens with them and the homepage shows three; once the bar
+takes them all off, both disappear. Their photographs match by name in
+`holidayPhoto()` in `bar.ts`. They were launched without prices; a price set
+on the drink in Scooplist appears on the site by itself.
 
 ## Running it
 

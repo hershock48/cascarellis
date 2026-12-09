@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MenuSubnav from "@/components/MenuSubnav";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { drinks } from "@/data/menu";
-import { tapNotes, cocktailNotes, type DrinkSection } from "@/data/bar";
+import {
+  tapNotes,
+  cocktailNotes,
+  holidayPhoto,
+  type DrinkSection,
+  type HolidayDrink,
+} from "@/data/bar";
 import { barData } from "@/data/liveBar";
 import { site } from "@/data/site";
 
@@ -16,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 const barSections = [
+  { id: "holiday", title: "Holiday" },
   { id: "taps", title: "On Tap" },
   { id: "cocktails", title: "Cocktails" },
   { id: "wine", title: "Wine" },
@@ -72,6 +80,42 @@ function DrinkLists({ sections }: { sections: DrinkSection[] }) {
   );
 }
 
+/* The holiday cocktails, as the owners launched them: a photograph each,
+   two across on a phone and three from md up. A drink without a matching
+   photograph still gets its card, name first, so one added in Scooplist
+   mid-season is never left off. No price line until the owners set one. */
+function HolidayCards({ drinks: list }: { drinks: HolidayDrink[] }) {
+  return (
+    <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3">
+      {list.map((drink, i) => {
+        const photo = holidayPhoto(drink.name);
+        return (
+          <Reveal as="li" key={drink.name} delay={(i % 3) * 80}>
+            {photo ? (
+              <Photo
+                name={photo}
+                ratio="tall"
+                sizes="(min-width: 1152px) 22rem, (min-width: 768px) 30vw, 46vw"
+              />
+            ) : (
+              <div aria-hidden className="aspect-[4/5] rounded-panel bg-red/8" />
+            )}
+            <div className="mt-3 flex items-baseline justify-between gap-3">
+              <h3 className="font-display text-lg font-bold leading-tight tracking-tight sm:text-xl">
+                {drink.name}
+              </h3>
+              {drink.price && (
+                <span className="shrink-0 text-sm font-semibold text-ink/70">{drink.price}</span>
+              )}
+            </div>
+            {drink.note && <p className="mt-1 text-sm leading-relaxed text-ink/65">{drink.note}</p>}
+          </Reveal>
+        );
+      })}
+    </ul>
+  );
+}
+
 function WineBadges({ organic, vegan }: { organic?: boolean; vegan?: boolean }) {
   if (!organic && !vegan) return null;
   return (
@@ -94,7 +138,10 @@ export default async function DrinksPage() {
   /* Live from Scooplist when the feed answers, the bar.ts snapshot on any
      failure — per section, and the page renders either way (liveBar.ts
      owns the fallback). */
-  const { taps, onDeck, wineList, cocktails, zeroProof, live, updatedAt } = await barData();
+  const { taps, onDeck, holiday, wineList, cocktails, zeroProof, live, updatedAt } =
+    await barData();
+  // Out of season the holiday board is empty: no section, no jump link.
+  const sections = holiday.length > 0 ? barSections : barSections.filter((s) => s.id !== "holiday");
 
   return (
     <>
@@ -114,9 +161,22 @@ export default async function DrinksPage() {
         </p>
       </section>
 
-      <MenuSubnav sections={barSections} label="Drinks sections" />
+      <MenuSubnav sections={sections} label="Drinks sections" />
 
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        {/* The holiday cocktails, first while they are on: the one part of
+            the bar that is new this month. */}
+        {holiday.length > 0 && (
+          <section id="holiday" className="anchor-offset mb-16">
+            <SectionHeading title="Holiday cocktails" />
+            <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-ink/65">
+              On the bar for the holiday season. Ask your server what goes
+              into each one.
+            </p>
+            <HolidayCards drinks={holiday} />
+          </section>
+        )}
+
         {/* Tap list */}
         <section id="taps" className="anchor-offset">
           <SectionHeading title="On tap right now" />
@@ -159,6 +219,9 @@ export default async function DrinksPage() {
                       </span>
                     )}
                   </span>
+                  {tap.note && (
+                    <p className="mt-1.5 text-[0.9rem] leading-relaxed text-ink/60">{tap.note}</p>
+                  )}
                 </div>
                 {tap.abv && (
                   <span className="shrink-0 text-sm font-semibold text-ink/65">{tap.abv}</span>
