@@ -826,7 +826,7 @@ export const menuNotes = {
 export const nuts = {
   heading: "World famous specialty nuts",
   blurb:
-    "Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years. Sold at the counter since the 1960s.",
+    "Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years. Sold at the counter since the 1930s.",
 };
 
 /** The full bar menus live in bar.ts; this is the homepage summary.

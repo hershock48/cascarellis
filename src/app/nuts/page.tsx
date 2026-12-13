@@ -28,7 +28,7 @@ export default function NutsPage() {
   return (
     <>
       <PageHero
-        kicker="Roasted in Homer since the 1960s"
+        kicker="Roasted in Homer since the 1930s"
         title="World famous specialty nuts"
         intro="Fresh roasted daily using a method unchanged by the Cascarelli family for over 90 years."
       />

@@ -90,7 +90,7 @@ export default async function Home() {
               Homemade pizzas, sandwiches, burgers, soups and salads, made with
               fresh, locally sourced ingredients. Twenty taps, all of them Michigan
               but the PBR. And the world famous specialty nuts, roasted here
-              since the 1960s.
+              since the 1930s.
             </p>
             {/* From sm up the buttons keep their words on one line. Between
                 lg and xl the words column is narrower than the pair, so
@@ -246,7 +246,7 @@ export default async function Home() {
         <Rule />
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <Reveal>
-            <Eyebrow>Since the 1960s</Eyebrow>
+            <Eyebrow>Since the 1930s</Eyebrow>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
               {nuts.heading}
             </h2>
