@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import OrderBar from "@/components/OrderBar";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/siteUrl";
+import { specialHoursSchema } from "@/lib/hours";
 
 /**
  * Fonts are downloaded at build time and served from this origin; there is
@@ -135,6 +136,8 @@ const jsonLd = {
     },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "12:00", closes: "21:00" },
   ],
+  // Holiday closures and short days from site.ts, so Google's hours match.
+  ...(specialHoursSchema().length ? { specialOpeningHoursSpecification: specialHoursSchema() } : {}),
 };
 
 export default function RootLayout({

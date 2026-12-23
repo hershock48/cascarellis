@@ -1,57 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { hours, formatHour } from "@/data/site";
+import { openStatus } from "@/lib/hours";
 
 /**
  * Live open/closed state, computed in America/Detroit so it is correct for
- * a visitor in any timezone. Renders nothing until mounted to avoid a
+ * a visitor in any timezone, with the holiday and special days in site.ts
+ * taken into account (lib/hours.ts). Renders nothing until mounted to avoid a
  * hydration mismatch between server and client clocks.
  */
 export default function OpenNow({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [state, setState] = useState<{ open: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    function compute() {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Detroit",
-        weekday: "short",
-        hour: "numeric",
-        minute: "numeric",
-        // h23, not hour12:false: the latter is allowed to render midnight as
-        // "24", which put 00:30 a day ahead ("opens tomorrow at 11am").
-        hourCycle: "h23",
-      }).formatToParts(new Date());
-
-      const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-      const dayMap: Record<string, number> = {
-        Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6,
-      };
-      const day = dayMap[get("weekday")] ?? 0;
-      const now = Number(get("hour")) + Number(get("minute")) / 60;
-
-      const today = hours.find((h) => h.day === day);
-      if (today && now >= today.open && now < today.close) {
-        setState({ open: true, text: `Open now until ${formatHour(today.close)}` });
-        return;
-      }
-
-      // Find the next opening, scanning forward up to a week.
-      for (let i = 0; i < 8; i++) {
-        const d = (day + i) % 7;
-        const slot = hours.find((h) => h.day === d);
-        if (!slot) continue;
-        if (i === 0 && now >= slot.open) continue;
-        const when =
-          i === 0
-            ? `today at ${formatHour(slot.open)}`
-            : i === 1
-              ? `tomorrow at ${formatHour(slot.open)}`
-              : `${slot.label} at ${formatHour(slot.open)}`;
-        setState({ open: false, text: `Closed. Opens ${when}` });
-        return;
-      }
-    }
+    // The rules, holiday days included, live in lib/hours.ts so the
+    // build and this line can never disagree.
+    const compute = () => setState(openStatus());
 
     compute();
     const id = setInterval(compute, 60_000);

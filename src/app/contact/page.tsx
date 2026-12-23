@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Photo from "@/components/Photo";
 import MapCard from "@/components/MapCard";
+import HolidayHours from "@/components/HolidayHours";
 import OpenNow from "@/components/OpenNow";
 import Reveal from "@/components/Reveal";
 import { site, fullAddress, hours, formatHour, mapsUrl } from "@/data/site";
@@ -43,6 +44,7 @@ export default function ContactPage() {
                   ))}
                 </tbody>
               </table>
+              <HolidayHours className="mt-6 text-[0.97rem]" />
             </div>
 
             <dl className="mt-9 space-y-7">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HolidayHours from "@/components/HolidayHours";
 import OpenNow from "@/components/OpenNow";
 import MapCard from "@/components/MapCard";
 import Photo from "@/components/Photo";
@@ -6,7 +7,6 @@ import Reveal from "@/components/Reveal";
 import { barData } from "@/data/liveBar";
 import { site, fullAddress, hoursSummary, mapsUrl, phoneNoWrap } from "@/data/site";
 import { bestSellers, nuts, nutPrices, drinks } from "@/data/menu";
-import { chapters } from "@/data/story";
 import { holidayPhoto } from "@/data/bar";
 import type { PhotoKey } from "@/data/photos";
 
@@ -22,8 +22,9 @@ import type { PhotoKey } from "@/data/photos";
  * section has its own shape:
  *
  *   hero      words left, the neon right
+ *   holiday   the season's cocktails, three across (only while on)
  *   kitchen   three plates across
- *   story     the building left, ninety years right
+ *   story     the storefront left, one paragraph right
  *   nuts      words left, the six of them right
  *   bar       the handles left, words right
  *   visit     find us, reservations, the map
@@ -32,8 +33,6 @@ import type { PhotoKey } from "@/data/photos";
  * says the name. The pizza that used to own the hero is one scroll down,
  * first of the three plates.
  */
-
-const homeChapters = chapters.filter((c) => c.home);
 
 /** How many handles the homepage names before pointing at the full list. */
 const TAP_PREVIEW = 6;
@@ -51,8 +50,8 @@ export default async function Home() {
      board cannot be reached this is the snapshot in bar.ts, never a gap. */
   const { taps, holiday } = await barData();
   const pouring = taps.slice(0, TAP_PREVIEW);
-  /* While the holiday cocktails are on, three of their photographs sit under
-     the taps. Out of season the list is empty and the row is not drawn. */
+  /* While the holiday cocktails are on, three of their photographs sit just
+     under the opening. Out of season the list is empty and the row is not drawn. */
   const holidayShots = holiday
     .map((d) => ({ name: d.name, photo: holidayPhoto(d.name) }))
     .filter((d): d is { name: string; photo: PhotoKey } => d.photo !== null)
@@ -135,6 +134,7 @@ export default async function Home() {
             <p className="mt-1.5 text-cream/75">
               Mon to Thu 11am to 9pm &middot; Fri and Sat until 10pm &middot; Sun from 12pm
             </p>
+            <HolidayHours tone="dark" className="mt-3" />
           </div>
           <div>
             <Eyebrow>Find us</Eyebrow>
@@ -158,6 +158,46 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* The holiday cocktails, while the bar has them on: the one thing on
+          the page that is new this month, so it comes before the standing
+          sections rather than at the foot of the bar (it sat on screen ten
+          of twelve on a phone). Out of season the list is empty and the
+          whole section is skipped. */}
+      {holidayShots.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow>For the holidays</Eyebrow>
+              <h2 className="mt-4 font-display text-4xl font-semibold leading-[0.98] sm:text-5xl">
+                Holiday cocktails
+              </h2>
+            </div>
+            <Link href="/drinks#holiday" className="btn-outline btn-sm">
+              See all {holiday.length}
+              <span aria-hidden>&rarr;</span>
+            </Link>
+          </div>
+          <ul className="mt-8 grid grid-cols-3 gap-3 sm:mt-10 sm:gap-6">
+            {holidayShots.map((d, i) => (
+              <Reveal as="li" key={d.name} delay={i * 90}>
+                <Link href="/drinks#holiday" className="group block">
+                  <Photo
+                    name={d.photo}
+                    ratio="tall"
+                    tone="dark"
+                    sizes="(min-width: 1152px) 22rem, 31vw"
+                  />
+                  <span className="mt-3 block font-display text-sm font-semibold leading-tight sm:text-xl">
+                    {d.name}
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+          <hr className="mt-14 border-cream/10 sm:mt-20" />
+        </section>
+      )}
 
       {/* The kitchen: three plates, no cards, ahead of the history. Someone
           who opens a restaurant's site is deciding what to eat. The frames
@@ -195,17 +235,20 @@ export default async function Home() {
         </ul>
       </section>
 
-      {/* The story, beside the building it happened in. The storefront runs
-          as tall as the words next to it, which is close to its whole frame. */}
+      {/* The story, beside the building it happened in. One paragraph and
+          the way to the rest: the year-by-year timeline used to run here as
+          well, two phone screens that the About page already tells in full
+          (December 2026). The storefront is cut to the awning, which is the
+          part that says the name and the year. */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Rule />
-        <div className="mt-10 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
-          <Reveal className="lg:h-full">
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <Reveal>
             <Photo
               name="storefront"
-              ratio="tall"
-              sizes="(min-width: 1024px) 30rem, 100vw"
-              className="lg:aspect-auto lg:h-full lg:min-h-[34rem]"
+              ratio="wide"
+              position="50% 55%"
+              sizes="(min-width: 1152px) 34rem, (min-width: 1024px) 46vw, 100vw"
             />
           </Reveal>
 
@@ -221,17 +264,6 @@ export default async function Home() {
               from across Michigan and northern Indiana, and they have for a
               long time.
             </p>
-            <ol className="mt-8 divide-y divide-cream/10 border-y border-cream/10">
-              {homeChapters.map((c) => (
-                <li key={c.year} className="grid gap-1.5 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-6">
-                  <span className="font-display text-2xl font-semibold text-gold">{c.year}</span>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold">{c.title}</h3>
-                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-cream/65">{c.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
             <Link href="/about" className="btn-outline mt-8">
               Our story
             </Link>
@@ -321,39 +353,6 @@ export default async function Home() {
           </Reveal>
         </div>
 
-        {holidayShots.length > 0 && (
-          <div className="mt-14 border-t border-cream/10 pt-10">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <Eyebrow>For the holidays</Eyebrow>
-                <h3 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
-                  Holiday cocktails
-                </h3>
-              </div>
-              <Link href="/drinks#holiday" className="btn-outline btn-sm">
-                See all {holiday.length}
-                <span aria-hidden>&rarr;</span>
-              </Link>
-            </div>
-            <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
-              {holidayShots.map((d, i) => (
-                <Reveal as="li" key={d.name} delay={i * 90}>
-                  <Link href="/drinks#holiday" className="group block">
-                    <Photo
-                      name={d.photo}
-                      ratio="tall"
-                      tone="dark"
-                      sizes="(min-width: 1152px) 22rem, 31vw"
-                    />
-                    <span className="mt-3 block font-display text-sm font-semibold leading-tight sm:text-xl">
-                      {d.name}
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        )}
       </section>
 
       {/* Visit: where, whether a group can book, and the map, in three

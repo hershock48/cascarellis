@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import MenuSubnav from "@/components/MenuSubnav";
+import MenuSearch from "@/components/MenuSearch";
 import NutMark from "@/components/NutMark";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
@@ -35,7 +36,7 @@ function SectionPhotos({ keys }: { keys?: PhotoKey[] }) {
         : "(min-width: 1024px) 56rem, 100vw";
   return (
     <Reveal>
-      <div className={`mt-8 grid gap-3 sm:gap-4 ${cols}`}>
+      <div data-menu-photo className={`mt-8 grid gap-3 sm:gap-4 ${cols}`}>
         {shots.map((k) => (
           <Photo
             key={k}
@@ -64,6 +65,8 @@ function shotsFor(section: MenuSection): PhotoKey[] {
 function Dish({ item }: { item: MenuItem }) {
   return (
     <li
+      data-dish
+      data-nuts={item.nuts ? "" : undefined}
       className={`grid content-start gap-1.5 ${
         item.featured ? "-m-3 self-start rounded-sm border border-ink/30 p-3" : ""
       }`}
@@ -96,7 +99,7 @@ function Dish({ item }: { item: MenuItem }) {
 function Group({ group }: { group: MenuGroup }) {
   const priced = group.options.some((o) => o.price);
   return (
-    <div>
+    <div data-group>
       <h3 className="font-display text-xl font-bold tracking-tight text-red">{group.title}</h3>
       {group.price && <p className="mt-1 text-sm font-semibold text-ink/75">{group.price}</p>}
       <ul
@@ -105,7 +108,7 @@ function Group({ group }: { group: MenuGroup }) {
         }`}
       >
         {group.options.map((o) => (
-          <li key={o.name}>
+          <li key={o.name} data-dish data-nuts={o.nuts ? "" : undefined}>
             <span className="flex items-center gap-2">
               <span>{o.name}</span>
               {o.nuts && <NutMark />}
@@ -140,6 +143,10 @@ export default function MenuPage() {
         </div>
       </section>
 
+      {/* Search before the section bar: someone looking for one dish should
+          not have to know which of fourteen sections it is in. */}
+      <MenuSearch />
+
       <MenuSubnav sections={menu} />
 
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -147,6 +154,8 @@ export default function MenuPage() {
           <section
             key={section.id}
             id={section.id}
+            data-menu-section
+            data-title={section.title}
             className={`anchor-offset ${idx > 0 ? "mt-16" : ""}`}
           >
             <div className="flex items-baseline gap-5">
@@ -187,7 +196,7 @@ export default function MenuPage() {
             <Reveal>
               <ul className="mt-9 grid gap-x-14 gap-y-8 md:grid-cols-2">
                 {shotsFor(section).length === 1 && (
-                  <li className="md:col-start-2 md:row-span-3 md:row-start-1">
+                  <li data-menu-photo className="md:col-start-2 md:row-span-3 md:row-start-1">
                     <Photo
                       name={shotsFor(section)[0]}
                       ratio="wide"

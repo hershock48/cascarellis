@@ -242,6 +242,16 @@ Still to do, none of it in this repository:
 3. `STRIPE_SECRET_KEY` is no longer read by anything. Delete it from the
    Vercel project's environment if it is set.
 
+## Holiday and special hours
+
+When the owners close for a day or change hours (Christmas, a private
+event, a short day), add a line to `specialHours` in `src/data/site.ts`; the
+comment above it has the format. The open-now line on every page, the
+holiday hours under the weekly hours (homepage, contact page, footer, shown
+from two weeks ahead until the day has passed) and the hours Google is given
+all follow it. With the list empty nothing about holidays shows. A malformed
+line stops the build rather than putting a wrong "Open now" on the site.
+
 ## The bar, the board and a new printed list
 
 The bar lives on the owners' Scooplist board at

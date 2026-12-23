@@ -67,10 +67,39 @@ export const hours: Hours[] = [
   { day: 0, label: "Sunday", short: "Sun", open: 12, close: 21 },
 ];
 
+/**
+ * HOLIDAY AND SPECIAL HOURS. A day that is not a normal week: closed, or
+ * open on different hours. One line per day, by date in Homer, e.g.
+ *
+ *   { date: "2026-12-25", label: "Christmas Day", closed: true },
+ *   { date: "2026-12-24", label: "Christmas Eve", open: 11, close: 15 },
+ *
+ * Hours are on the 24-hour clock, the same as `hours` above (15 is 3pm,
+ * 15.5 is 3:30pm). Every surface reads this list: the open-now line on
+ * every page, the holiday hours under the weekly hours on the homepage, the
+ * contact page and the footer (each shown from two weeks before the day
+ * until it has passed), and the hours Google is given. Old lines can stay;
+ * a passed date shows nowhere. Only the owners' own word goes in here.
+ * lib/hours.ts checks every line at build and stops the build on a typo.
+ */
+export type SpecialDay = {
+  date: string;
+  label: string;
+  closed?: boolean;
+  open?: number;
+  close?: number;
+};
+
+export const specialHours: SpecialDay[] = [];
+
+/** 11 is "11am", 15.5 is "3:30pm", 24 is "midnight". */
 export function formatHour(h: number) {
-  const suffix = h >= 12 ? "pm" : "am";
-  const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour}${suffix}`;
+  if (h === 24 || h === 0) return "midnight";
+  const whole = Math.floor(h);
+  const minutes = Math.round((h - whole) * 60);
+  const suffix = whole >= 12 ? "pm" : "am";
+  const hour = whole % 12 === 0 ? 12 : whole % 12;
+  return `${hour}${minutes ? `:${String(minutes).padStart(2, "0")}` : ""}${suffix}`;
 }
 
 export const hoursSummary = [

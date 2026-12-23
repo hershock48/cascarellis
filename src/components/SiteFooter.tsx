@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, hoursSummary, mapsUrl } from "@/data/site";
+import HolidayHours from "./HolidayHours";
 import GlazedPlate from "@/components/GlazedPlate";
 
 const nav = [
@@ -93,6 +94,7 @@ export default function SiteFooter() {
                 </div>
               ))}
             </dl>
+            <HolidayHours tone="dark" className="mt-6 text-sm" />
           </div>
         </div>
 
