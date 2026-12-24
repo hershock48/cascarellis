@@ -73,7 +73,6 @@ function Dish({ item }: { item: MenuItem }) {
     >
       <div className="flex items-baseline gap-3">
         <h3 className="font-display text-xl font-bold tracking-tight">{item.name}</h3>
-        {item.nuts && <NutMark className="self-center" />}
         {item.price && (
           <>
             <span
@@ -84,6 +83,9 @@ function Dish({ item }: { item: MenuItem }) {
           </>
         )}
       </div>
+      {/* Under the name with its words, never squeezed between the name and
+          the price: on a phone that row has no room for both. */}
+      {item.nuts && <NutMark label />}
       {item.description && (
         <p className="max-w-2xl text-[0.97rem] leading-relaxed text-ink/65">{item.description}</p>
       )}
@@ -109,9 +111,9 @@ function Group({ group }: { group: MenuGroup }) {
       >
         {group.options.map((o) => (
           <li key={o.name} data-dish data-nuts={o.nuts ? "" : undefined}>
-            <span className="flex items-center gap-2">
+            <span className="flex flex-wrap items-center gap-x-2">
               <span>{o.name}</span>
-              {o.nuts && <NutMark />}
+              {o.nuts && <NutMark label />}
               {o.price && <span className="ml-auto font-semibold text-ink">{o.price}</span>}
             </span>
             {o.note && <span className="block text-sm text-ink/60">{o.note}</span>}
@@ -155,9 +157,16 @@ export default function MenuPage() {
             key={section.id}
             id={section.id}
             data-menu-section
-            data-title={section.title}
+            data-title={`${section.title} ${section.plain ?? ""}`}
             className={`anchor-offset ${idx > 0 ? "mt-16" : ""}`}
           >
+            {/* The printed menu's own section names stay; where one does not
+                say what is in it, the plain word sits above it. */}
+            {section.plain && (
+              <p className="mb-2 text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-red">
+                {section.plain}
+              </p>
+            )}
             <div className="flex items-baseline gap-5">
               <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 {section.title}

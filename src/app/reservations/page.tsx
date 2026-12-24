@@ -54,7 +54,7 @@ export default function ReservationsPage() {
                 through the menu and how the room sets up.
               </p>
               <a href={site.phoneHref} className="btn-primary mt-8">
-                Call to book
+                Call to book {phoneNoWrap}
               </a>
             </Reveal>
 

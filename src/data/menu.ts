@@ -54,6 +54,10 @@ export type MenuSection = {
   /** One price for the whole section (the specialty pies). */
   price?: string;
   blurb?: string;
+  /** What the section is, in a plain word, for a house name that does not
+      say ("Family Tree" is the pasta). Shown above the heading and in the
+      section bar, and searchable. Describes what is listed, nothing more. */
+  plain?: string;
   /** The italic line beside the heading on the print: sides, sizes. */
   note?: string;
   items: MenuItem[];
@@ -336,6 +340,7 @@ export const menu: MenuSection[] = [
   {
     id: "shareables",
     title: "Shareables",
+    plain: "Appetizers",
     photos: ["cheeseBread"],
     items: [
       {
@@ -406,6 +411,7 @@ export const menu: MenuSection[] = [
   {
     id: "greens",
     title: "Main Street Greens",
+    plain: "Salads",
     blurb:
       "All of our salads are served on a bed of crisp romaine & fresh mixed greens, except the Green Machine.",
     note: "To maintain portion quality & presentation, we respectfully decline requests to split salads.",
@@ -508,6 +514,7 @@ export const menu: MenuSection[] = [
   {
     id: "handhelds",
     title: "Handhelds",
+    plain: "Sandwiches & wraps",
     note: SIDES,
     items: [
       {
@@ -583,6 +590,7 @@ export const menu: MenuSection[] = [
   {
     id: "gigi-melts",
     title: "Gigi Melts",
+    plain: "Grilled cheese",
     note: SIDES,
     items: [
       { name: "Classic Grilled Cheese", price: "$13" },
@@ -686,6 +694,7 @@ export const menu: MenuSection[] = [
   {
     id: "family-tree",
     title: "Family Tree",
+    plain: "Pasta",
     note: "All Family Tree entrees are served with toasty garlic bread & side caesar salad.",
     photos: ["chickenCapresePasta", "steakAlfredo"],
     items: [
@@ -746,6 +755,7 @@ export const menu: MenuSection[] = [
   {
     id: "minis-seniors",
     title: "Minis & Seniors",
+    plain: "Kids & seniors",
     note: "Under 12 & over 65.",
     items: [
       { name: "Fettuccine Alfredo", price: "$11", note: "With grilled chicken +$3" },
