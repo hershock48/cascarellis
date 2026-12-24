@@ -90,7 +90,13 @@ export type SpecialDay = {
   close?: number;
 };
 
-export const specialHours: SpecialDay[] = [];
+export const specialHours: SpecialDay[] = [
+  // From the owners' own Holiday Hours card, sent 23 December 2026.
+  { date: "2026-12-24", label: "Christmas Eve", closed: true },
+  { date: "2026-12-25", label: "Christmas Day", closed: true },
+  { date: "2026-12-31", label: "New Year's Eve", closed: true },
+  { date: "2027-01-01", label: "New Year's Day", closed: true },
+];
 
 /** 11 is "11am", 15.5 is "3:30pm", 24 is "midnight". */
 export function formatHour(h: number) {
